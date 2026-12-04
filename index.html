@@ -1,460 +1,831 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/responsividade.css">
-    <script src="/javascript/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Dra. Thalita Farias | Endocrinologista</title>
 
-    <!-- Google Fonts & FontAwesome -->
+    <!-- SEO -->
+    <meta name="description" content="Dra. Thalita Farias - Médica Endocrinologista em Santo Antônio de Jesus. Atendimento especializado em endocrinologia e metabologia.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://drathalitafariasbeta.vercel.app/">
+    <meta property="og:title" content="Dra. Thalita Farias | Endocrinologista">
+    <meta property="og:description" content="Cuidado humanizado e baseado em evidências para sua saúde hormonal e metabólica.">
+    <meta property="og:image" content="https://drathalitafariasbeta.vercel.app/fotos/FotoDra.jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dra. Thalita Farias | Endocrinologista">
+    <meta name="twitter:description" content="Cuidado especializado para sua saúde hormonal e metabólica.">
+    <meta name="twitter:image" content="https://drathalitafariasbeta.vercel.app/fotos/FotoDra.jpeg">
+
+    <!-- Fontes e ícones -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/fotos/favicon.png">
 
-    <!-- =========================================
-       META TAGS DE SEO E COMPARTILHAMENTO (WHATSAPP / REDES SOCIAIS)
-       ========================================= -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dra. Thalita Farias | Endocrinologista</title>
-    
-    <!-- SEO Básico -->
-    <meta name="description" content="Dra. Thalita Farias - Médica Endocrinologista. Tratamento especializado em Obesidade, Colesterol, Diabetes, Tireoide e Saúde Metabólica. Consulta humanizada.">
-    <meta name="keywords" content="Endocrinologista, Obesidade, Colesterol, Diabetes, Tireoide, Emagrecimento, Dra Thalita Farias">
-    
-    <!-- Open Graph / WhatsApp / Facebook Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://drathalitafariasbeta.vercel.app/">
-    <meta property="og:title" content="Dra. Thalita Farias | Endocrinologista">
-    <meta property="og:description" content="Cuidado humanizado e baseado em evidências para Obesidade, Colesterol, Diabetes e Tireoide. Agende sua consulta.">
-    <meta property="og:image" content="https://drathalitafariasbeta.vercel.app/fotos/FotoDra.jpeg">
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://drathalitafariasbeta.vercel.app/">
-    <meta name="twitter:title" content="Dra. Thalita Farias | Endocrinologista">
-    <meta name="twitter:description" content="Cuidado humanizado e baseado em evidências para Obesidade, Colesterol, Diabetes e Tireoide.">
-    <meta name="twitter:image" content="https://drathalitafariasbeta.vercel.app/fotos/FotoDra.jpeg">
-
+    <!-- JavaScript -->
+    <script src="/javascript/script.js" defer></script>
 </head>
+
 <body>
 
+    <!-- Cabeçalho -->
     <header>
         <div class="header-container">
+
             <a href="#inicio" class="logo-link">
                 <div class="logo-txt">
-                    <span class="logo-title">DRA. THALITA FARIAS</span>
-                    <span class="logo-subtitle">ENDOCRINOLOGISTA • CRM 123456-BA</span>
+                    <span class="logo-title">
+                        DRA. THALITA FARIAS
+                    </span>
+
+                    <span class="logo-subtitle">
+                        ENDOCRINOLOGISTA • CRM-BA 31327
+                    </span>
                 </div>
             </a>
-        
-        <!--MENU DESKTOP-->
-        <nav class="menu-desktop" id="menuMobile">
-            <ul>
-                <li><a href="#inicio" onclick="fecharMenu()">Início</a></li>
-                <li><a href="#sobre" onclick="fecharMenu()">Sobre</a></li>
-                <li><a href="#feedbacks" onclick="fecharMenu()">Depoimentos</a></li>
-                <li><a href="#especialidades" onclick="fecharMenu()">Especialidade</a></li>
-                <li><a href="#duvidas" onclick="fecharMenu()">Dúvidas</a></li>
-                <li><a href="#localizacao" onclick="fecharMenu()">Localização</a></li>
-            </ul>
-        </nav>
-        
-        <!-- BOTÃO HAMBÚRGUER COM ID E CLIQUE -->
-            <div class="menu-hamburguer" id="btnMenu" onclick="toggleMenu()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
 
-            <!-- BOTÃO AGENDAR (DESKTOP) -->
+            <!-- Menu desktop -->
+            <nav class="menu-desktop" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#feedbacks">Depoimentos</a></li>
+                    <li><a href="#especialidades">Especialidades</a></li>
+                    <li><a href="#duvidas">Dúvidas</a></li>
+                    <li><a href="#localizacao">Localização</a></li>
+                </ul>
+            </nav>
+
             <div class="header-action">
-                <a href="#contato" class="btn-agendar">
+                <a href="#localizacao" class="btn-agendar">
                     <span>Vamos cuidar da sua saúde?</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
             </div>
-            
+
+            <!-- Botão do menu mobile -->
+            <button
+                type="button"
+                class="menu-hamburguer"
+                id="btnMenu"
+                aria-controls="menuMobile"
+                aria-expanded="false"
+                aria-label="Abrir menu"
+            >
+                <span></span>
+                <span></span>
+            </button>
+
         </div>
-        <!-- BARRA DE PROGRESSO DA PÁGINA -->
-        <div class="scroll-progress" aria-hidden="true">
-            <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-        </div>    
     </header>
 
-    <!-- SEÇÃO HERO -->
+
+    <!-- Menu mobile circular -->
+    <nav
+        class="menu-mobile"
+        id="menuMobile"
+        aria-label="Navegação mobile"
+        inert
+    >
+        <div class="menu-mobile-content">
+
+            <p class="menu-mobile-label">
+                Dra. Thalita Farias · Endocrinologia
+            </p>
+
+            <ul>
+                <li>
+                    <a href="#inicio">
+                        <span>01</span>
+                        Início
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#sobre">
+                        <span>02</span>
+                        Sobre a médica
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#especialidades">
+                        <span>03</span>
+                        Especialidades
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#feedbacks">
+                        <span>04</span>
+                        Depoimentos
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#duvidas">
+                        <span>05</span>
+                        Dúvidas frequentes
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#localizacao">
+                        <span>06</span>
+                        Localização
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <a href="#localizacao" class="btn-primary">
+                Agendar consulta
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
     <section class="hero-section" id="inicio">
+
         <div class="hero-container">
-            <!-- COLUNA DE TEXTOS -->
+
             <div class="hero-content">
+
                 <div class="hero-badge">
-                    <span>ENDOCRINOLOGIA E METABOLOGIA</span>
+                    <span>
+                        ENDOCRINOLOGIA E METABOLOGIA
+                    </span>
                 </div>
-                
+
                 <h1 class="hero-title">
-                    Cuidado especializado para sua saúde <span class="highlight">hormonal e metabólica</span>
+                    Cuidado especializado para sua saúde
+                    <span class="highlight">
+                        hormonal e metabólica
+                    </span>
                 </h1>
-                
+
                 <p class="hero-description">
-                    Um cuidado individualizado que une ciência, escuta atenta e acolhimento para cuidar da sua saúde em cada etapa da vida.
+                    Um cuidado individualizado que une ciência,
+                    escuta atenta e acolhimento para cuidar da sua
+                    saúde em cada etapa da vida.
                 </p>
-                
+
                 <div class="hero-actions">
-                    <a href="https://wa.me/5571999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Thalita%20Farias." 
-                    target="_blank" 
-                    class="btn-primary">
-                        <i class="fa-regular fa-calendar-days"></i> Agendar Consulta
+
+                    <a href="#localizacao" class="btn-primary">
+                        <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                        Agendar Consulta
                     </a>
 
                     <a href="#sobre" class="btn-secondary">
-                        Conhecer a Médica <i class="fa-solid fa-arrow-right"></i>
+                        Conhecer a Médica
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
+
                 </div>
+
             </div>
-            <!-- BARRA DE DIFERENCIAIS / CARROSSEL INFINITO -->
-            <div class="hero-features-container" >
-                <div class="hero-features-track">
-                    <!-- Conjunto 1 -->
-                    <div class="feature-item"><i class="fa-solid fa-heart-pulse"></i><span>Atendimento Humanizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-droplet"></i><span>Diagnóstico Preciso</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-shield-heart"></i><span>Tratamento Personalizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-spa"></i><span>Saúde em todas as fases da vida</span></div>
 
-                    <!-- Conjunto 2 -->
-                    <div class="feature-item"><i class="fa-solid fa-heart-pulse"></i><span>Atendimento Humanizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-droplet"></i><span>Diagnóstico Preciso</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-shield-heart"></i><span>Tratamento Personalizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-spa"></i><span>Saúde em todas as fases da vida</span></div>
 
-                    <!-- Conjunto 3 (Garante preenchimento em telas largas/caixas grandes) -->
-                    <div class="feature-item"><i class="fa-solid fa-heart-pulse"></i><span>Atendimento Humanizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-droplet"></i><span>Diagnóstico Preciso</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-shield-heart"></i><span>Tratamento Personalizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-spa"></i><span>Saúde em todas as fases da vida</span></div>
+            <!-- Diferenciais da hero -->
+            <div
+                class="hero-features-container"
+                id="heroFeatures"
+                aria-label="Diferenciais do atendimento"
+            >
 
-                    <!-- Conjunto 4 -->
-                    <div class="feature-item"><i class="fa-solid fa-heart-pulse"></i><span>Atendimento Humanizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-droplet"></i><span>Diagnóstico Preciso</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-shield-heart"></i><span>Tratamento Personalizado</span></div>
-                    <div class="feature-item"><i class="fa-solid fa-spa"></i><span>Saúde em todas as fases da vida</span></div>
+                <div class="features-heading">
+                    <span class="features-heading-line"></span>
+                    <span>Nossa essência no cuidado</span>
                 </div>
+
+                <div class="hero-features-viewport">
+
+                    <div class="hero-features-track" id="heroFeaturesTrack">
+
+                        <!-- Diferencial 01 -->
+                        <article class="feature-item is-active">
+
+                            <span class="feature-number">01</span>
+
+                            <div class="feature-content">
+                                <h2>Escuta atenta</h2>
+                                <p>Atendimento humanizado</p>
+                            </div>
+
+                            <div class="feature-icon" aria-hidden="true">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+
+                        </article>
+
+                        <!-- Diferencial 02 -->
+                        <article class="feature-item">
+
+                            <span class="feature-number">02</span>
+
+                            <div class="feature-content">
+                                <h2>Ciência e precisão</h2>
+                                <p>Avaliação individualizada</p>
+                            </div>
+
+                            <div class="feature-icon" aria-hidden="true">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+
+                        </article>
+
+                        <!-- Diferencial 03 -->
+                        <article class="feature-item">
+
+                            <span class="feature-number">03</span>
+
+                            <div class="feature-content">
+                                <h2>Cuidado contínuo</h2>
+                                <p>Tratamento personalizado</p>
+                            </div>
+
+                            <div class="feature-icon" aria-hidden="true">
+                                <i class="fa-solid fa-shield-heart"></i>
+                            </div>
+
+                        </article>
+
+                        <!-- Diferencial 04 -->
+                        <article class="feature-item">
+
+                            <span class="feature-number">04</span>
+
+                            <div class="feature-content">
+                                <h2>Saúde integral</h2>
+                                <p>Cuidado em todas as fases da vida</p>
+                            </div>
+
+                            <div class="feature-icon" aria-hidden="true">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+                <!-- Indicadores dos diferenciais -->
+                <div class="features-controls">
+
+                    <div
+                        class="features-indicators"
+                        id="featuresIndicators"
+                        aria-label="Selecionar diferencial"
+                    >
+
+                        <button
+                            type="button"
+                            class="feature-indicator is-active"
+                            data-index="0"
+                            aria-label="Escuta atenta"
+                            aria-current="true"
+                        ></button>
+
+                        <button
+                            type="button"
+                            class="feature-indicator"
+                            data-index="1"
+                            aria-label="Ciência e precisão"
+                        ></button>
+
+                        <button
+                            type="button"
+                            class="feature-indicator"
+                            data-index="2"
+                            aria-label="Cuidado contínuo"
+                        ></button>
+
+                        <button
+                            type="button"
+                            class="feature-indicator"
+                            data-index="3"
+                            aria-label="Saúde integral"
+                        ></button>
+
+                    </div>
+
+                    <!-- Controle discreto de acessibilidade -->
+                    <button
+                        type="button"
+                        class="feature-pause"
+                        id="featurePause"
+                        aria-label="Pausar diferenciais"
+                    >
+                        Pausar
+                    </button>
+
+                </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- SEÇÃO SOBRE A MÉDICA -->
+
+    <!-- Sobre a médica -->
     <section class="about-section" id="sobre">
+
         <div class="about-container">
-            
-            <!-- COLUNA DA FOTO -->
+
             <div class="about-image-wrapper">
+
                 <div class="about-image-frame">
-                    <img src="/fotos/FotoDra.jpeg" alt="Dra. Thalita Farias - Endocrinologista">
+                    <img
+                        src="/fotos/FotoDra.jpeg"
+                        alt="Dra. Thalita Farias - Endocrinologista"
+                        loading="lazy"
+                    >
                 </div>
-                
-                <!-- Card flutuante com detalhe institucional -->
+
                 <div class="about-floating-card">
-                    <i class="fa-solid fa-user-doctor"></i>
+
+                    <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+
                     <div>
                         <strong>Cuidado Individualizado</strong>
                         <span>Ciência, atenção e acolhimento</span>
                     </div>
+
                 </div>
+
             </div>
 
-            <!-- COLUNA DE IDENTIDADE E TEXTO -->
             <div class="about-content">
+
                 <div class="section-badge">
-                    <span class="tag-clinica">CONHEÇA A ESPECIALISTA</span>
+                    <span class="tag-clinica">
+                        CONHEÇA A ESPECIALISTA
+                    </span>
                 </div>
 
-                <h2 class="about-name">Dra. Thalita Farias</h2>
-                <span class="about-crm">ENDOCRINOLOGISTA · CRM-BA 31327 · RQE 23216</span>
+                <h2 class="about-name">
+                    Dra. Thalita Farias
+                </h2>
+
+                <span class="about-crm">
+                    ENDOCRINOLOGISTA · CRM-BA 31327 · RQE 23216
+                </span>
 
                 <div class="about-text">
+
                     <p>
-                        Graduada em Medicina pela Universidade Estadual do Sudoeste da Bahia (UESB), a Dra. Thalita Farias possui formação especializada em Clínica Médica em <strong>Endocrinologia</strong> e <strong>Metabologia</strong> pela Universidade Federal da Bahia (UFBA), com formação na área de Endocrinologia vinculada ao Hospital das Clínicas.
+                        Graduada em Medicina pela Universidade Estadual
+                        do Sudoeste da Bahia (UESB), a Dra. Thalita Farias
+                        possui formação especializada em Clínica Médica
+                        em <strong>Endocrinologia</strong> e
+                        <strong>Metabologia</strong> pela Universidade
+                        Federal da Bahia (UFBA), com formação na área
+                        de Endocrinologia vinculada ao Hospital das Clínicas.
                     </p>
+
                     <p>
-                        Atuando em <strong>Santo Antônio de Jesus (BA)</strong>, no Instituto ISARE e no Hospital INCAR, dedica-se ao diagnóstico e acompanhamento de condições hormonais e metabólicas, aliando conhecimento científico, investigação clínica criteriosa e um olhar individualizado para cada paciente.
+                        Atuando em <strong>Santo Antônio de Jesus (BA)</strong>,
+                        no Instituto ISARE e no Hospital INCAR, dedica-se
+                        ao diagnóstico e acompanhamento de condições
+                        hormonais e metabólicas, aliando conhecimento
+                        científico, investigação clínica criteriosa e
+                        um olhar individualizado para cada paciente.
                     </p>
+
                 </div>
 
-                <!-- Pilares rápidos da formação/atuação -->
                 <ul class="about-highlights">
-                    <li><i class="fa-solid fa-check"></i> Avaliação clínica e hormonal individualizada</li>
-                    <li><i class="fa-solid fa-check"></i> Condutas fundamentadas em evidências científicas</li>
-                    <li><i class="fa-solid fa-check"></i> Acompanhamento atento e humanizado</li>
+
+                    <li>
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Avaliação clínica e hormonal individualizada
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Condutas fundamentadas em evidências científicas
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Acompanhamento atento e humanizado
+                    </li>
+
                 </ul>
 
-                <!-- Botão de Agendamento -->
                 <div class="about-action">
-                    <a href="https://wa.me/5571999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Thalita%20Farias." 
-                       target="_blank" 
-                       class="btn-primary">
-                        <i class="fa-regular fa-calendar-days"></i> Agendar Consulta
+                    <a href="#localizacao" class="btn-primary">
+                        <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                        Agendar Consulta
                     </a>
                 </div>
+
             </div>
 
         </div>
+
     </section>
 
- <!-- =========================================
-   SEÇÃO DE FEEDBACKS / DEPOIMENTOS
-   ========================================= -->
-    <section id="feedbacks" class="feedbacks-section">
+
+    <!-- Depoimentos - Carrossel 3D -->
+    <section class="feedbacks-section" id="feedbacks">
+
         <div class="feedbacks-container">
-            
+
             <div class="container-topo">
-                <span class="tag-clinica">Depoimentos</span>
-                <h2 class="feedbacks-topo">Experiências de quem confia em nosso cuidado</h2>
+
+                <span class="tag-clinica">
+                    Depoimentos
+                </span>
+
+                <h2 class="feedbacks-topo">
+                    Experiências de quem confia em nosso cuidado
+                </h2>
+
                 <p>
-                   Relatos de pacientes sobre suas experiências de atendimento e acompanhamento.
+                    Conteúdo demonstrativo. Os depoimentos serão
+                    atualizados após validação.
                 </p>
+
             </div>
 
-            <!-- Wrapper que trava o carrossel na horizontal -->
+            <!-- Área do Coverflow -->
             <div class="feedbacks-wrapper">
-                <div class="feedbacks-grid" id="feedbacksGrid">
-                    
-                    <!-- Card de Depoimento 1 -->
-                    <div class="feedback-card">
-                        <div class="stars">★★★★★</div>
-                        <p class="feedback-text">"A Dra. Thalita é uma profissional ímpar. A consulta é humanizada, sem pressa, onde ela realmente ouve todas as nossas queixas. Me senti acolhida do início ao fim."</p>
-                        <div class="patient-info">
-                            <strong>Mariana Costa</strong>
-                        </div>
-                    </div>
 
-                    <!-- Card de Depoimento 2 -->
-                    <div class="feedback-card">
-                        <div class="stars">★★★★★</div>
-                        <p class="feedback-text">"Excelente atendimento! O consultório é impecável, super aconchegante e a Dra. demonstra um conhecimento técnico impressionante. Recomendo de olhos fechados."</p>
-                        <div class="patient-info">
-                            <strong>Carlos Eduardo</strong>
-                        </div>
-                    </div>
+                <div
+                    class="feedbacks-grid"
+                    id="feedbacksGrid"
+                    tabindex="0"
+                    aria-label="Carrossel de depoimentos"
+                >
 
-                    <!-- Card de Depoimento 3 -->
-                    <div class="feedback-card">
-                        <div class="stars">★★★★★</div>
-                        <p class="feedback-text">"Nunca tinha passado por uma consulta médica tão detalhada e cuidadosa. Ela explica tudo com muita clareza e paciência. É nítido o amor pela profissão."</p>
-                        <div class="patient-info">
-                            <strong>Juliana Ribeiro</strong>
-                        </div>
-                    </div>
+                    <!-- Depoimento 01 -->
+                    <article class="feedback-card">
 
-                    <!-- Card de Depoimento 4 (Extra para testar a rolagem) -->
-                    <div class="feedback-card">
                         <div class="stars">★★★★★</div>
-                        <p class="feedback-text">"Mudou completamente a minha qualidade de vida. O acompanhamento de perto faz toda a diferença nos resultados. Sou muito grata pelo cuidado."</p>
-                        <div class="patient-info">
-                            <strong>Beatriz Souza</strong>
-                        </div>
-                    </div>
 
-                    <!-- Card de Depoimento 5 (Extra) -->
-                    <div class="feedback-card">
-                        <div class="stars">★★★★★</div>
-                        <p class="feedback-text">"Profissional excelente, pontual, atenciosa e muito competente. O consultório é fantástico e toda a equipe é muito prestativa."</p>
+                        <p class="feedback-text">
+                            "A consulta é humanizada, sem pressa,
+                            onde ela realmente ouve todas as nossas
+                            queixas. Me senti acolhida do início ao fim."
+                        </p>
+
                         <div class="patient-info">
-                            <strong>Roberto Almeida</strong>
+                            <strong>Depoimento ilustrativo 01</strong>
                         </div>
-                    </div>
+
+                    </article>
+
+                    <!-- Depoimento 02 -->
+                    <article class="feedback-card">
+
+                        <div class="stars">★★★★★</div>
+
+                        <p class="feedback-text">
+                            "Excelente atendimento! O consultório
+                            é impecável, super aconchegante e a Dra.
+                            demonstra um conhecimento técnico impressionante."
+                        </p>
+
+                        <div class="patient-info">
+                            <strong>Depoimento ilustrativo 02</strong>
+                        </div>
+
+                    </article>
+
+                    <!-- Depoimento 03 -->
+                    <article class="feedback-card">
+
+                        <div class="stars">★★★★★</div>
+
+                        <p class="feedback-text">
+                            "Nunca tinha passado por uma consulta
+                            médica tão detalhada e cuidadosa.
+                            Ela explica tudo com muita clareza e paciência."
+                        </p>
+
+                        <div class="patient-info">
+                            <strong>Depoimento ilustrativo 03</strong>
+                        </div>
+
+                    </article>
+
+                    <!-- Depoimento 04 -->
+                    <article class="feedback-card">
+
+                        <div class="stars">★★★★★</div>
+
+                        <p class="feedback-text">
+                            "O acompanhamento de perto faz toda
+                            a diferença. Sou muito grata pelo cuidado."
+                        </p>
+
+                        <div class="patient-info">
+                            <strong>Depoimento ilustrativo 04</strong>
+                        </div>
+
+                    </article>
+
+                    <!-- Depoimento 05 -->
+                    <article class="feedback-card">
+
+                        <div class="stars">★★★★★</div>
+
+                        <p class="feedback-text">
+                            "Profissional pontual, atenciosa e competente.
+                            Toda a equipe é muito prestativa."
+                        </p>
+
+                        <div class="patient-info">
+                            <strong>Depoimento ilustrativo 05</strong>
+                        </div>
+
+                    </article>
 
                 </div>
+
             </div>
 
+            <!-- Navegação do carrossel -->
             <div class="feedbacks-navegacao">
 
-    <button
-        type="button"
-        class="feedbacks-seta"
-        id="feedbackAnterior"
-        aria-label="Depoimento anterior"
-    >
-        <i class="fa-solid fa-arrow-left"></i>
-    </button>
+                <button
+                    type="button"
+                    class="feedbacks-seta"
+                    id="feedbackAnterior"
+                    aria-label="Depoimento anterior"
+                >
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
 
-    <button
-        type="button"
-        class="feedbacks-seta"
-        id="feedbackProximo"
-        aria-label="Próximo depoimento"
-    >
-        <i class="fa-solid fa-arrow-right"></i>
-    </button>
+                <button
+                    type="button"
+                    class="feedbacks-seta"
+                    id="feedbackProximo"
+                    aria-label="Próximo depoimento"
+                >
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
 
             </div>
 
-            <!-- Indicadores / Pontinhos (Gerados automaticamente pelo JavaScript) -->
+            <!-- Indicadores -->
             <div class="carousel-dots" id="carouselDots"></div>
 
+            <!-- Orientação e contador -->
+            <p class="feedback-hint">
+                Deslize para explorar
+                <span id="feedbackCounter" aria-live="polite"></span>
+            </p>
+
         </div>
-    </section>
 
-    <!-- =========================================
-   SEÇÃO DE ESPECIALIDADES
-   ========================================= -->
-    <section id="especialidades" class="secao-faixas">
-    <div class="container-topo">
-        <span class="tag-clinica">Especialidades Médicas</span>
-        <h2>Áreas de Atuação</h2>
-        <p>
-            Atendimento endocrinológico de alta precisão,
-            com protocolos individualizados para cada fase da sua saúde.
-        </p>
-    </div>
-
-    <div class="wrapper-faixas">
-
-        <!-- 01 - IMAGEM À DIREITA -->
-        <article class="faixa-bloco entra-esquerda">
-            <div class="faixa-conteudo">
-                <div class="faixa-texto">
-                    <span class="faixa-indice">01</span>
-                    <h3>Obesidade e Emagrecimento</h3>
-                    <p>
-                        Manejo clínico baseado em evidências para redução
-                        de peso sustentável, tratamento metabólico e
-                        preservação de massa magra.
-                    </p>
-                    <a href="https://wa.me/5575999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20acompanhamento%20para%20Emagrecimento%20com%20a%20Dra.%20Thalita."
-                       target="_blank" rel="noopener noreferrer"
-                       class="faixa-botao">
-                        Agendar consulta <span>→</span>
-                    </a>
-                </div>
-
-                <div class="faixa-imagem">
-                    <img src="/fotos/especialidades/mulher.jpg"
-                         alt="Acompanhamento para emagrecimento"
-                         loading="lazy">
-                </div>
-            </div>
-        </article>
-
-        <!-- 02 - IMAGEM À ESQUERDA -->
-        <article class="faixa-bloco invertida entra-direita">
-            <div class="faixa-conteudo">
-                <div class="faixa-texto">
-                    <span class="faixa-indice">02</span>
-                    <h3>Distúrbios da Tireoide</h3>
-                    <p>
-                        Diagnóstico detalhado e controle de hipotireoidismo,
-                        hipertireoidismo, Tireoidite de Hashimoto e
-                        acompanhamento de nós tireoidianos.
-                    </p>
-                    <a href="https://wa.me/5575999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Distúrbios%20da%20Tireoide%20com%20a%20Dra.%20Thalita."
-                       target="_blank" rel="noopener noreferrer"
-                       class="faixa-botao">
-                        Agendar consulta <span>→</span>
-                    </a>
-                </div>
-
-                <div class="faixa-imagem">
-                    <img src="/fotos/especialidades/tireoide.png"
-                         alt="Ilustração médica da tireoide"
-                         loading="lazy">
-                </div>
-            </div>
-        </article>
-
-        <!-- 03 - IMAGEM À DIREITA -->
-        <article class="faixa-bloco entra-esquerda">
-            <div class="faixa-conteudo">
-                <div class="faixa-texto">
-                    <span class="faixa-indice">03</span>
-                    <h3>Diabetes e Resistência Insulínica</h3>
-                    <p>
-                        Controle glicêmico rigoroso e personalizado
-                        para diabetes tipo 1, tipo 2, pré-diabetes e
-                        diabetes gestacional, prevenindo complicações.
-                    </p>
-                    <a href="https://wa.me/5575999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Diabetes%20com%20a%20Dra.%20Thalita."
-                       target="_blank" rel="noopener noreferrer"
-                       class="faixa-botao">
-                        Agendar consulta <span>→</span>
-                    </a>
-                </div>
-
-                <div class="faixa-imagem">
-                    <img src="/fotos/especialidades/diabetes.webp"
-                         alt="Monitoramento da glicemia"
-                         loading="lazy">
-                </div>
-            </div>
-        </article>
-
-        <!-- 04 - IMAGEM À ESQUERDA -->
-        <article class="faixa-bloco invertida entra-direita">
-            <div class="faixa-conteudo">
-                <div class="faixa-texto">
-                    <span class="faixa-indice">04</span>
-                    <h3>Colesterol e Triglicerídeos</h3>
-                    <p>
-                        Tratamento estratégico de dislipidemias,
-                        gordura no fígado e síndrome metabólica,
-                        com foco na proteção cardiovascular a longo prazo.
-                    </p>
-                    <a href="https://wa.me/5575999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Colesterol%20com%20a%20Dra.%20Thalita."
-                       target="_blank" rel="noopener noreferrer"
-                       class="faixa-botao">
-                        Agendar consulta <span>→</span>
-                    </a>
-                </div>
-
-                <div class="faixa-imagem">
-                    <img src="/fotos/especialidades/cardio.jpg"
-                         alt="Acompanhamento da saúde cardiovascular"
-                         loading="lazy">
-                </div>
-            </div>
-        </article>
-
-        <!-- 05 - IMAGEM À DIREITA -->
-        <article class="faixa-bloco entra-esquerda">
-            <div class="faixa-conteudo">
-                <div class="faixa-texto">
-                    <span class="faixa-indice">05</span>
-                    <h3>Saúde Hormonal e Metabolismo</h3>
-                    <p>
-                        Acompanhamento de Síndrome dos Ovários Policísticos,
-                        menopausa, reposição hormonal criteriosa e
-                        tratamento de osteoporose.
-                    </p>
-                    <a href="https://wa.me/5575999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Saúde%20Hormonal%20com%20a%20Dra.%20Thalita."
-                       target="_blank" rel="noopener noreferrer"
-                       class="faixa-botao">
-                        Agendar consulta <span>→</span>
-                    </a>
-                </div>
-
-                <div class="faixa-imagem">
-                    <img src="/fotos/especialidades/saude-hormonal.jpg"
-                         alt="Saúde hormonal e acompanhamento médico"
-                         loading="lazy">
-                </div>
-            </div>
-        </article>
-
-    </div>
     </section>
 
 
+    <!-- Especialidades -->
+    <section class="secao-faixas" id="especialidades">
 
-
-<!-- =========================================
-     SEÇÃO DÚVIDAS FREQUENTES
-     ========================================= -->
-
-    <section id="duvidas" class="faq-section">
-
-        <!-- CABEÇALHO PADRONIZADO -->
         <div class="container-topo">
-            <span class="tag-clinica">Informação e Acolhimento</span>
+
+            <span class="tag-clinica">
+                Especialidades Médicas
+            </span>
+
+            <h2>Áreas de Atuação</h2>
+
+            <p>
+                Atendimento endocrinológico fundamentado na ciência,
+                com abordagens individualizadas para cada fase da sua saúde.
+            </p>
+
+        </div>
+
+        <div class="wrapper-faixas">
+
+            <!-- Obesidade: entrada pela direita -->
+            <article class="faixa-bloco entra-direita">
+
+                <div class="faixa-conteudo">
+
+                    <div class="faixa-texto">
+
+                        <span class="faixa-indice">01</span>
+
+                        <h3>Obesidade e Emagrecimento</h3>
+
+                        <p>
+                            Manejo clínico baseado em evidências para
+                            redução de peso sustentável, tratamento
+                            metabólico e preservação de massa magra.
+                        </p>
+
+                        <a href="#localizacao" class="faixa-botao">
+                            Agendar consulta
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="faixa-imagem">
+                        <img
+                            src="/fotos/especialidades/mulher.jpg"
+                            alt="Acompanhamento para emagrecimento"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Tireoide: entrada pela esquerda -->
+            <article class="faixa-bloco invertida entra-esquerda">
+
+                <div class="faixa-conteudo">
+
+                    <div class="faixa-texto">
+
+                        <span class="faixa-indice">02</span>
+
+                        <h3>Distúrbios da Tireoide</h3>
+
+                        <p>
+                            Diagnóstico e acompanhamento de hipotireoidismo,
+                            hipertireoidismo, tireoidite de Hashimoto
+                            e nódulos tireoidianos.
+                        </p>
+
+                        <a href="#localizacao" class="faixa-botao">
+                            Agendar consulta
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="faixa-imagem">
+                        <img
+                            src="/fotos/especialidades/tireoide.png"
+                            alt="Ilustração médica da tireoide"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Diabetes: entrada pela direita -->
+            <article class="faixa-bloco entra-direita">
+
+                <div class="faixa-conteudo">
+
+                    <div class="faixa-texto">
+
+                        <span class="faixa-indice">03</span>
+
+                        <h3>Diabetes e Resistência Insulínica</h3>
+
+                        <p>
+                            Acompanhamento personalizado para diabetes
+                            tipo 1, tipo 2, pré-diabetes e diabetes
+                            gestacional, com foco no controle glicêmico
+                            e na prevenção de complicações.
+                        </p>
+
+                        <a href="#localizacao" class="faixa-botao">
+                            Agendar consulta
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="faixa-imagem">
+                        <img
+                            src="/fotos/especialidades/diabetes.webp"
+                            alt="Acompanhamento médico do diabetes"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Colesterol: entrada pela esquerda -->
+            <article class="faixa-bloco invertida entra-esquerda">
+
+                <div class="faixa-conteudo">
+
+                    <div class="faixa-texto">
+
+                        <span class="faixa-indice">04</span>
+
+                        <h3>Colesterol e Saúde Cardiometabólica</h3>
+
+                        <p>
+                            Avaliação e acompanhamento de alterações
+                            do colesterol e dos triglicerídeos,
+                            considerando os fatores de risco
+                            cardiovasculares e metabólicos.
+                        </p>
+
+                        <a href="#localizacao" class="faixa-botao">
+                            Agendar consulta
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="faixa-imagem">
+                        <img
+                            src="/fotos/especialidades/cardio.jpg"
+                            alt="Acompanhamento da saúde cardiovascular"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Saúde hormonal: entrada pela direita -->
+            <article class="faixa-bloco entra-direita">
+
+                <div class="faixa-conteudo">
+
+                    <div class="faixa-texto">
+
+                        <span class="faixa-indice">05</span>
+
+                        <h3>Saúde Hormonal e Metabolismo</h3>
+
+                        <p>
+                            Acompanhamento da síndrome dos ovários
+                            policísticos, menopausa, reposição hormonal
+                            criteriosa e tratamento de osteoporose.
+                        </p>
+
+                        <a href="#localizacao" class="faixa-botao">
+                            Agendar consulta
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="faixa-imagem">
+                        <img
+                            src="/fotos/especialidades/saude-hormonal.jpg"
+                            alt="Saúde hormonal e acompanhamento médico"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Dúvidas frequentes -->
+    <section class="faq-section" id="duvidas">
+
+        <div class="container-topo">
+
+            <span class="tag-clinica">
+                Informação e Acolhimento
+            </span>
 
             <h2>Dúvidas Frequentes</h2>
 
@@ -463,49 +834,66 @@
                 endocrinológico e descubra como podemos ajudar você
                 a cuidar melhor da sua saúde.
             </p>
+
         </div>
 
         <div class="faq-container">
 
-            <!-- LISTA DE PERGUNTAS -->
             <div class="faq-list scroll-reveal">
 
+                <!-- Pergunta 01 -->
                 <details class="faq-item" name="faq">
+
                     <summary>
+
                         <span class="faq-number">01</span>
+
                         <span class="faq-question">
                             Quando devo procurar um endocrinologista?
                         </span>
+
                         <span class="faq-toggle">
-                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
+
                     </summary>
 
                     <div class="faq-answer">
+
                         <p>
-                            O endocrinologista atua na investigação e
-                            no acompanhamento de alterações hormonais
+                            O endocrinologista atua na investigação
+                            e no acompanhamento de alterações hormonais
                             e metabólicas, como diabetes, doenças da
                             tireoide, obesidade e outras condições.
-                            A avaliação é indicada quando existem
-                            sintomas, alterações em exames ou
-                            necessidade de acompanhamento especializado.
+                            A avaliação é indicada quando existem sintomas,
+                            alterações em exames ou necessidade de
+                            acompanhamento especializado.
                         </p>
+
                     </div>
+
                 </details>
 
+
+                <!-- Pergunta 02 -->
                 <details class="faq-item" name="faq">
+
                     <summary>
+
                         <span class="faq-number">02</span>
+
                         <span class="faq-question">
                             Como funciona a primeira consulta?
                         </span>
+
                         <span class="faq-toggle">
-                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
+
                     </summary>
 
                     <div class="faq-answer">
+
                         <p>
                             A primeira consulta envolve uma conversa
                             detalhada sobre seu histórico de saúde,
@@ -514,123 +902,162 @@
                             necessário, solicita exames para orientar
                             a investigação e o plano de cuidados.
                         </p>
+
                     </div>
+
                 </details>
 
+
+                <!-- Pergunta 03 -->
                 <details class="faq-item" name="faq">
+
                     <summary>
+
                         <span class="faq-number">03</span>
+
                         <span class="faq-question">
                             Preciso levar exames para a consulta?
                         </span>
+
                         <span class="faq-toggle">
-                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
+
                     </summary>
 
                     <div class="faq-answer">
+
                         <p>
                             Não é obrigatório realizar exames por
-                            conta própria antes da consulta.
-                            Caso possua exames recentes, receitas
-                            ou relatórios médicos, é interessante
+                            conta própria antes da consulta. Caso
+                            possua exames recentes, receitas ou
+                            relatórios médicos, é interessante
                             levá-los para auxiliar na avaliação.
                         </p>
+
                     </div>
+
                 </details>
 
+
+                <!-- Pergunta 04 -->
                 <details class="faq-item" name="faq">
+
                     <summary>
+
                         <span class="faq-number">04</span>
+
                         <span class="faq-question">
                             O tratamento para emagrecimento é individualizado?
                         </span>
+
                         <span class="faq-toggle">
-                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
+
                     </summary>
 
                     <div class="faq-answer">
+
                         <p>
                             Sim. A abordagem considera o histórico
-                            clínico, os hábitos, as condições
-                            metabólicas e as necessidades de cada
-                            paciente. O objetivo é construir
-                            estratégias seguras e sustentáveis,
-                            sem promessas de resultados rápidos
-                            ou padronizados.
+                            clínico, os hábitos, as condições metabólicas
+                            e as necessidades de cada paciente.
+                            O objetivo é construir estratégias seguras
+                            e sustentáveis, sem promessas de resultados
+                            rápidos ou padronizados.
                         </p>
+
                     </div>
+
                 </details>
 
+
+                <!-- Pergunta 05 -->
                 <details class="faq-item" name="faq">
+
                     <summary>
+
                         <span class="faq-number">05</span>
+
                         <span class="faq-question">
                             Alterações hormonais podem afetar minha disposição?
                         </span>
+
                         <span class="faq-toggle">
-                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
+
                     </summary>
 
                     <div class="faq-answer">
+
                         <p>
-                            Algumas alterações hormonais podem
-                            contribuir para sintomas como cansaço
-                            e mudanças na disposição. Entretanto,
-                            esses sintomas também possuem outras
-                            possíveis causas. Uma avaliação médica
-                            ajuda a identificar o que precisa ser
-                            investigado.
+                            Algumas alterações hormonais podem contribuir
+                            para sintomas como cansaço e mudanças na disposição.
+                            Entretanto, esses sintomas também possuem outras
+                            possíveis causas. Uma avaliação médica ajuda
+                            a identificar o que precisa ser investigado.
                         </p>
+
                     </div>
+
                 </details>
 
+
+                <!-- Pergunta 06 -->
                 <details class="faq-item" name="faq">
+
                     <summary>
+
                         <span class="faq-number">06</span>
+
                         <span class="faq-question">
                             Como posso agendar uma consulta?
                         </span>
+
                         <span class="faq-toggle">
-                            <i class="fa-solid fa-plus"></i>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
+
                     </summary>
 
                     <div class="faq-answer">
+
                         <p>
                             Para solicitar um agendamento, entre
-                            em contato com nossa equipe pelo
-                            WhatsApp. Você poderá consultar
-                            informações sobre horários disponíveis
-                            e orientações para o atendimento.
+                            em contato com nossa equipe pelo WhatsApp.
+                            Você poderá consultar informações sobre
+                            horários disponíveis e orientações
+                            para o atendimento.
                         </p>
+
                     </div>
+
                 </details>
 
             </div>
 
-            <!-- CARD DE CONTATO -->
+            <!-- Contato para outras dúvidas -->
             <div class="faq-contact-card scroll-reveal">
 
                 <div class="faq-contact-icon">
-                    <i class="fa-regular fa-comments"></i>
+                    <i class="fa-regular fa-comments" aria-hidden="true"></i>
                 </div>
 
                 <div class="faq-contact-content">
+
                     <h3>Ainda tem alguma dúvida?</h3>
 
                     <p>
                         Nossa equipe está à disposição para orientar você.
                     </p>
 
-                    <a href="https://wa.me/5571999999999"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                    <a href="#contato">
                         Falar com a equipe
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
+
                 </div>
 
             </div>
@@ -640,20 +1067,19 @@
     </section>
 
 
-
-    <!-- =========================================
-     LOCALIZAÇÃO — ISARE
-     ========================================= -->
-
-    <section id="localizacao" class="localizacao-section">
+    <!-- Localização -->
+    <section class="localizacao-section" id="localizacao">
 
         <div class="localizacao-container">
 
-            <!-- CABEÇALHO -->
             <div class="container-topo localizacao-topo scroll-reveal">
-                <span class="tag-clinica">ONDE ESTAMOS</span>
 
-                <h2>Um espaço pensado para
+                <span class="tag-clinica">
+                    ONDE ESTAMOS
+                </span>
+
+                <h2>
+                    Um espaço pensado para
                     <span>acolher você.</span>
                 </h2>
 
@@ -662,49 +1088,58 @@
                     e ao seu bem-estar. Conheça o local de atendimento
                     da Dra. Thalita Farias.
                 </p>
+
             </div>
 
-            <!-- GALERIA -->
+
+            <!-- Galeria -->
             <div class="localizacao-galeria">
 
                 <div class="localizacao-foto localizacao-foto-principal scroll-reveal">
+
                     <img
                         src="/fotos/recepcao.jpg"
                         alt="Recepção do ISARE"
                         loading="lazy"
                     >
 
-                    <div class="localizacao-foto-legenda scroll-reveal">
-                        <i class="fa-solid fa-building"></i>
+                    <div class="localizacao-foto-legenda">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
                         <span>ISARE — Espaço de atendimento</span>
                     </div>
+
                 </div>
 
                 <div class="localizacao-foto scroll-reveal">
+
                     <img
                         src="/fotos/recepcao.jpg"
                         alt="Ambiente de atendimento"
                         loading="lazy"
                     >
+
                 </div>
 
                 <div class="localizacao-foto scroll-reveal">
+
                     <img
                         src="/fotos/recepcao.jpg"
                         alt="Ambiente interno do ISARE"
                         loading="lazy"
                     >
+
                 </div>
 
             </div>
 
-            <!-- INFORMAÇÕES E MAPA -->
+
+            <!-- Informações e mapa -->
             <div class="localizacao-inferior">
 
                 <div class="localizacao-info">
 
                     <div class="localizacao-info-icon">
-                        <i class="fa-solid fa-location-dot"></i>
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                     </div>
 
                     <span class="localizacao-eyebrow">
@@ -720,21 +1155,25 @@
                     <div class="localizacao-linha"></div>
 
                     <div class="localizacao-detalhe">
-                        <i class="fa-solid fa-stethoscope"></i>
+
+                        <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
 
                         <div>
                             <strong>Atendimento especializado</strong>
                             <span>Endocrinologia e Metabologia</span>
                         </div>
+
                     </div>
 
                     <div class="localizacao-detalhe">
-                        <i class="fa-solid fa-map-location-dot"></i>
+
+                        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
 
                         <div>
                             <strong>Encontre-nos facilmente</strong>
-                            <span>Consulte a localização no mapa ao lado.</span>
+                            <span>Consulte a localização no mapa.</span>
                         </div>
+
                     </div>
 
                     <a
@@ -744,7 +1183,7 @@
                         class="localizacao-botao"
                     >
                         <span>Como chegar</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
 
                 </div>
@@ -756,33 +1195,36 @@
                         title="Localização do ISARE no Google Maps"
                         loading="lazy"
                         allowfullscreen
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
 
                     <div class="localizacao-mapa-selo">
-                        <i class="fa-solid fa-location-arrow"></i>
+
+                        <i class="fa-solid fa-location-arrow" aria-hidden="true"></i>
+
                         <span>Encontre nosso espaço</span>
+
                     </div>
 
                 </div>
 
-
             </div>
 
+
+            <!-- Agendamento -->
             <div class="localizacao-agendamento scroll-reveal">
 
-    <p>Estamos prontos para receber você.</p>
+                <p>Estamos prontos para receber você.</p>
 
-    <a
-        href="https://wa.me/5575999999999?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Thalita."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="localizacao-btn-agendar"
-    >
-        <i class="fa-regular fa-calendar-check"></i>
-        <span>Agendar minha consulta</span>
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-    </a>
+                <a href="#contato" class="localizacao-btn-agendar">
+
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+
+                    <span>Agendar minha consulta</span>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+
+                </a>
 
             </div>
 
@@ -791,18 +1233,17 @@
     </section>
 
 
-
-    <!-- =========================================
-   FOOTER
-   ========================================= -->
-    <footer id="footer" class="footer-section">
+    <!-- Rodapé -->
+    <footer class="footer-section" id="footer">
 
         <div class="footer-container">
 
-            <!-- IDENTIDADE PROFISSIONAL -->
+            <!-- Identidade -->
             <div class="footer-brand">
 
-                <span class="footer-eyebrow">MEDICINA & BEM-ESTAR</span>
+                <span class="footer-eyebrow">
+                    MEDICINA & BEM-ESTAR
+                </span>
 
                 <h2>Dra. Thalita Farias<span>.</span></h2>
 
@@ -817,24 +1258,33 @@
                 </p>
 
                 <div class="footer-social">
-                    <a href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
+
+                    <!-- Confirmar perfil oficial -->
+                    <a
+                        href="https://instagram.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                     </a>
 
-                    <a href="https://wa.me/557391777622"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
+                    <!-- Confirmar telefone -->
+                    <a
+                        href="https://wa.me/557391777622"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp"
+                    >
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                     </a>
+
                 </div>
 
             </div>
 
-            <!-- NAVEGAÇÃO -->
+
+            <!-- Navegação -->
             <nav class="footer-column" aria-label="Navegação do rodapé">
 
                 <h3>Navegação</h3>
@@ -849,7 +1299,8 @@
 
             </nav>
 
-            <!-- ÁREAS DE ATUAÇÃO -->
+
+            <!-- Áreas de atuação -->
             <div class="footer-column">
 
                 <h3>Áreas de atuação</h3>
@@ -864,41 +1315,54 @@
 
             </div>
 
-            <!-- CONTATO -->
-            <div class="footer-column footer-contact">
+
+            <!-- Contato -->
+            <div class="footer-column footer-contact" id="contato">
 
                 <h3>Entre em contato</h3>
 
                 <p>
-                    <i class="fa-solid fa-location-dot"></i>
+
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+
                     <span>
-                        Santo Antônio de Jesus — BA<br>
+                        Santo Antônio de Jesus — BA
+                        <br>
                         <small>Endereço completo em breve</small>
                     </span>
+
                 </p>
 
                 <p>
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <a href="https://wa.me/557391777622"
-                    target="_blank"
-                    rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+
+                    <a
+                        href="https://wa.me/557391777622"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Fale com nossa equipe
                     </a>
+
                 </p>
 
-                <a class="footer-cta"
-                href="https://wa.me/557391777622?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta."
-                target="_blank"
-                rel="noopener noreferrer">
+                <a
+                    class="footer-cta"
+                    href="https://wa.me/557391777622?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     Agendar consulta
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
 
             </div>
 
         </div>
 
-        <!-- INFORMAÇÕES LEGAIS -->
+
+        <!-- Informações legais -->
         <div class="footer-legal">
 
             <div class="footer-legal-inner">
@@ -909,14 +1373,15 @@
                 </p>
 
                 <p class="footer-registration">
-                    CRM/BA: 123456 <span>|</span> RQE: 65432
+                    CRM/BA: 31327 <span>|</span> RQE: 23216
                 </p>
 
             </div>
 
         </div>
 
-        <!-- RODAPÉ INFERIOR -->
+
+        <!-- Créditos -->
         <div class="footer-bottom">
 
             <p>
@@ -932,16 +1397,18 @@
 
     </footer>
 
-    
 
+    <!-- WhatsApp flutuante -->
+    <a
+        href="https://wa.me/557391777622?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20consultas%20com%20a%20Dra.%20Thalita%20Farias."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whatsapp-float"
+        aria-label="Fale conosco no WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-        <a href="https://wa.me/557391777622?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20as%20consultas%20com%20a%20Dra.%20Thalita%20Farias." 
-        target="_blank" 
-        class="whatsapp-float" 
-        aria-label="Fale conosco no WhatsApp">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-    
 </body>
+
 </html>
