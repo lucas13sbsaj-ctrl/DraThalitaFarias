@@ -4,11 +4,11 @@
 
 :root {
     --cor-fundo: #f9f6f0;
-    --cor-sage: #edeede;
-    --cor-sage-2: #edeede;
-    --cor-verde: #185b46;
-    --cor-verde-hover: #104634;
-    --cor-verde-claro: #a4a87e;
+    --cor-sage: #eee8e1;
+    --cor-sage-2: #eee8e1;
+    --cor-primaria: #58473a;
+    --cor-primaria-hover: #45352c;
+    --cor-acento-claro: #b99a8d;
     --cor-texto: #58473a;
     --cor-descricao: #505954;
     --cor-rosa: #9e6464;
@@ -40,7 +40,7 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 125px;
     scrollbar-width: thin;
-    scrollbar-color: #a4a87e #f9f6f0;
+    scrollbar-color: #b99a8d #f9f6f0;
 }
 
 body {
@@ -85,12 +85,12 @@ button:focus-visible,
 a:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-    outline: 2px solid var(--cor-verde);
+    outline: 2px solid var(--cor-primaria);
     outline-offset: 5px;
 }
 
 ::selection {
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
 }
 
@@ -106,13 +106,13 @@ html::-webkit-scrollbar-track {
 }
 
 html::-webkit-scrollbar-thumb {
-    background: var(--cor-verde-claro);
+    background: var(--cor-acento-claro);
     border: 2px solid var(--cor-fundo);
     border-radius: 10px;
 }
 
 html::-webkit-scrollbar-thumb:hover {
-    background: #898e64;
+    background: #99786b;
 }
 
 
@@ -122,7 +122,7 @@ html::-webkit-scrollbar-thumb:hover {
 
 header {
     position: fixed;
-    top: 18px;
+    top: 5px;
     left: 50%;
     transform: translateX(-50%);
 
@@ -261,7 +261,7 @@ header.scrolled {
 }
 
 .menu-desktop a:hover {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 }
 
 .menu-desktop a:hover::after {
@@ -284,7 +284,7 @@ header.scrolled {
 
     border-radius: var(--radius-md);
 
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
 
     font-size: 12px;
@@ -303,9 +303,9 @@ header.scrolled {
 }
 
 .btn-agendar:hover {
-    background: var(--cor-verde-hover);
+    background: var(--cor-primaria-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(24, 91, 70, 0.13);
+    box-shadow: 0 6px 15px rgba(88, 71, 58, 0.13);
 }
 
 .btn-agendar:hover i {
@@ -389,7 +389,7 @@ header.scrolled {
 
     z-index: 990;
 
-    background: #58473a;
+    background: var(--cor-primaria);
     color: var(--cor-fundo);
 
     clip-path: circle(
@@ -654,7 +654,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     flex-shrink: 0;
 
     border-radius: var(--radius-full);
-    background: var(--cor-verde-claro);
+    background: var(--cor-acento-claro);
 }
 
 .hero-title {
@@ -719,18 +719,18 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .btn-primary {
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
 
     border: 1px solid transparent;
 
-    box-shadow: 0 6px 18px rgba(24, 91, 70, 0.1);
+    box-shadow: 0 6px 18px rgba(88, 71, 58, 0.1);
 }
 
 .btn-primary:hover {
-    background: var(--cor-verde-hover);
+    background: var(--cor-primaria-hover);
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(24, 91, 70, 0.17);
+    box-shadow: 0 10px 25px rgba(88, 71, 58, 0.17);
 }
 
 .btn-secondary {
@@ -811,7 +811,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     width: 23px;
     height: 1px;
 
-    background: var(--cor-verde-claro);
+    background: var(--cor-acento-claro);
 }
 
 .hero-features-viewport {
@@ -897,12 +897,12 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     width: 32px;
     height: 32px;
 
-    background: rgba(164, 168, 126, 0.14);
+    background: rgba(185, 154, 141, 0.14);
 
-    border: 1px solid rgba(164, 168, 126, 0.18);
+    border: 1px solid rgba(185, 154, 141, 0.18);
     border-radius: var(--radius-sm);
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
     font-size: 13px;
 
     transition:
@@ -912,12 +912,12 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .feature-item:hover .feature-number {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
     transform: translateY(-2px);
 }
 
 .feature-item:hover .feature-icon {
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
     transform: translateY(-2px);
 }
@@ -975,7 +975,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .feature-indicator.is-active::after {
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
 }
 
 
@@ -996,7 +996,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .feature-pause:hover {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 }
 
 .feature-pause:disabled {
@@ -1043,7 +1043,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     width: 45px;
     height: 1px;
 
-    background: var(--cor-verde-claro);
+    background: var(--cor-acento-claro);
 }
 
 .container-topo h2 {
@@ -1072,9 +1072,14 @@ body.menu-aberto .menu-hamburguer:focus-visible,
    SOBRE A MÉDICA
 ======================================== */
 
+/* Espaçamento geral da seção */
+
 .about-section {
     padding-block: 110px;
 }
+
+
+/* Container principal: fotografia e informações */
 
 .about-container {
     width: 100%;
@@ -1090,6 +1095,13 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     gap: clamp(45px, 6vw, 90px);
 }
 
+
+/* ========================================
+   FOTOGRAFIA DA MÉDICA
+======================================== */
+
+/* Container da fotografia */
+
 .about-image-wrapper {
     position: relative;
 
@@ -1099,19 +1111,28 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     margin-inline: auto;
 }
 
+
+/* Moldura e proporção da fotografia */
+
 .about-image-frame {
     width: 100%;
     aspect-ratio: 4 / 5;
 
     background: #e6dfd5;
+
     border-radius: var(--radius-lg);
 
     overflow: hidden;
 
-    box-shadow: 0 15px 40px rgba(88, 71, 58, 0.11);
+    box-shadow: 0 15px 40px rgba(88, 71, 58, 0.10);
 }
 
+
+/* Enquadramento da fotografia */
+
 .about-image-frame img {
+    display: block;
+
     width: 100%;
     height: 100%;
 
@@ -1121,74 +1142,150 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     transition: transform 0.8s var(--motion-suave);
 }
 
-.about-image-wrapper:hover .about-image-frame img {
-    transform: scale(1.035);
-}
+
+/* ========================================
+   CARD DE FORMAÇÃO PROFISSIONAL
+======================================== */
+
+/* Posicionamento do card dentro da fotografia */
 
 .about-floating-card {
     position: absolute;
-    right: -20px;
-    bottom: 30px;
+
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+
+    z-index: 2;
+
+    width: auto;
+    max-width: none;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 16px;
+    padding: 20px;
+
+    background: rgba(88, 71, 58, 0.94);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-md);
+
+    color: #f9f6f0;
+
+    box-shadow: none;
+
+    /* Mantém o card estático */
+
+    transform: none;
+    transition: none;
+}
+
+
+/* Container do ícone de formação */
+
+.about-card-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
 
     display: flex;
     align-items: center;
-    gap: 15px;
+    justify-content: center;
 
-    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.08);
 
-    background: rgba(249, 246, 240, 0.9);
-
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: var(--radius-md);
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    box-shadow: 0 10px 35px rgba(88, 71, 58, 0.12);
-
-    transition: transform var(--transicao);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
 }
 
-.about-floating-card:hover {
-    transform: translateY(-4px);
+
+/* Ícone de graduação */
+
+.about-card-icon i {
+    color: #f9f6f0;
+    font-size: 21px;
 }
 
-.about-floating-card > i {
-    color: var(--cor-verde);
-    font-size: 25px;
-}
 
-.about-floating-card > div {
+/* Organização dos textos do card */
+
+.about-card-content {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+
+    min-width: 0;
+
+    gap: 5px;
 }
 
-.about-floating-card strong {
-    color: var(--cor-texto);
+
+/* Texto superior: formação especializada */
+
+.about-floating-card .about-card-label {
+    color: #d9c7b8;
+
+    font-size: 9px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+
+/* Nome da especialização */
+
+.about-floating-card .about-card-content strong {
+    color: #ffffff;
+
     font-size: 15px;
     font-weight: 500;
+    line-height: 1.4;
 }
 
-.about-floating-card span {
-    color: var(--cor-descricao);
-    font-size: 12px;
+
+/* Nome da instituição de ensino */
+
+.about-floating-card .about-card-university {
+    color: #e3d7cc;
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
 }
+
+
+/* ========================================
+   INFORMAÇÕES DA MÉDICA
+======================================== */
+
+/* Container dos textos */
 
 .about-content {
     min-width: 0;
 }
+
+
+/* Nome da profissional */
 
 .about-name {
     color: var(--cor-texto);
 
     font-size: clamp(36px, 4.2vw, 54px);
     font-weight: 500;
+
     letter-spacing: -1.5px;
     line-height: 1.15;
 
     margin-bottom: 14px;
 }
+
+
+/* Especialidade, CRM e RQE */
 
 .about-crm {
     display: block;
@@ -1197,34 +1294,54 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 
     font-size: 11px;
     font-weight: 500;
+
     letter-spacing: 1px;
     line-height: 1.6;
 
     margin-bottom: 25px;
 }
 
+
+/* Container da apresentação profissional */
+
 .about-text {
     display: flex;
     flex-direction: column;
+
     gap: 16px;
 }
+
+
+/* Parágrafos da apresentação */
 
 .about-text p {
     color: var(--cor-descricao);
 
     font-size: 16px;
     font-weight: 400;
+
     line-height: 1.85;
 }
+
+
+/* Destaques dentro dos parágrafos */
 
 .about-text strong {
     color: var(--cor-texto);
     font-weight: 600;
 }
 
+
+/* ========================================
+   DIFERENCIAIS PROFISSIONAIS
+======================================== */
+
+/* Lista de diferenciais */
+
 .about-highlights {
     display: flex;
     flex-direction: column;
+
     gap: 13px;
 
     list-style: none;
@@ -1233,9 +1350,13 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     margin-bottom: 30px;
 }
 
+
+/* Cada item da lista */
+
 .about-highlights li {
     display: flex;
     align-items: flex-start;
+
     gap: 12px;
 
     color: var(--cor-texto);
@@ -1244,11 +1365,23 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     line-height: 1.6;
 }
 
+
+/* Ícones de confirmação */
+
 .about-highlights li i {
-    color: var(--cor-verde);
+    flex-shrink: 0;
+
+    color: var(--cor-primaria);
+
     font-size: 12px;
+
     margin-top: 5px;
 }
+
+
+/* ========================================
+   BOTÃO DE AGENDAMENTO
+======================================== */
 
 .about-action {
     display: flex;
@@ -1521,8 +1654,8 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .feedbacks-seta:hover {
-    background: var(--cor-verde);
-    border-color: var(--cor-verde);
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
     color: var(--cor-branco);
 }
 
@@ -1564,7 +1697,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 .carousel-dot.is-active,
 .dot.active {
     width: 25px;
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
 }
 
 .feedback-hint {
@@ -1672,7 +1805,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     width: 35px;
     height: 1px;
 
-    background: var(--cor-verde-claro);
+    background: var(--cor-acento-claro);
 }
 
 .faixa-texto h3 {
@@ -1702,12 +1835,12 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 
     padding-block: 8px;
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 
     font-size: 13px;
     font-weight: 500;
 
-    border-bottom: 1px solid rgba(24, 91, 70, 0.35);
+    border-bottom: 1px solid rgba(88, 71, 58, 0.35);
 
     transition:
         gap var(--transicao),
@@ -1722,8 +1855,8 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 
 .faixa-botao:hover {
     gap: 18px;
-    border-color: var(--cor-verde);
-    color: var(--cor-verde-hover);
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria-hover);
 }
 
 .faixa-botao:hover span {
@@ -1895,12 +2028,12 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .faq-item summary:hover .faq-question {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 }
 
 .faq-item[open] .faq-toggle {
-    background: var(--cor-verde);
-    border-color: var(--cor-verde);
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
     color: var(--cor-branco);
 }
 
@@ -1909,7 +2042,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .faq-item[open] .faq-question {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 }
 
 .faq-answer {
@@ -1963,12 +2096,12 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     height: 58px;
     flex-shrink: 0;
 
-    background: rgba(164, 168, 126, 0.15);
+    background: rgba(185, 154, 141, 0.15);
 
-    border: 1px solid rgba(164, 168, 126, 0.22);
+    border: 1px solid rgba(185, 154, 141, 0.22);
     border-radius: var(--radius-md);
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
     font-size: 23px;
 }
 
@@ -1999,7 +2132,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     align-items: center;
     gap: 10px;
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 
     font-size: 13px;
     font-weight: 500;
@@ -2094,7 +2227,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .localizacao-foto-legenda i {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 }
 
 .localizacao-inferior {
@@ -2125,12 +2258,12 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 
     margin-bottom: 25px;
 
-    border: 1px solid rgba(24, 91, 70, 0.15);
+    border: 1px solid rgba(88, 71, 58, 0.15);
     border-radius: var(--radius-md);
 
-    background: rgba(24, 91, 70, 0.06);
+    background: rgba(88, 71, 58, 0.06);
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
     font-size: 19px;
 }
 
@@ -2182,7 +2315,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     width: 20px;
     flex-shrink: 0;
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
     font-size: 16px;
 
     margin-top: 3px;
@@ -2220,10 +2353,10 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     margin-top: auto;
     padding: 13px 17px;
 
-    border: 1px solid rgba(24, 91, 70, 0.2);
+    border: 1px solid rgba(88, 71, 58, 0.2);
     border-radius: var(--radius-md);
 
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 
     font-size: 13px;
     font-weight: 500;
@@ -2235,9 +2368,9 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .localizacao-botao:hover {
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
-    border-color: var(--cor-verde);
+    border-color: var(--cor-primaria);
 }
 
 .localizacao-botao i {
@@ -2299,7 +2432,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .localizacao-mapa-selo i {
-    color: var(--cor-verde);
+    color: var(--cor-primaria);
 }
 
 .localizacao-agendamento {
@@ -2328,7 +2461,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     min-height: 48px;
     padding: 14px 22px;
 
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
 
     border-radius: var(--radius-md);
@@ -2343,9 +2476,9 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .localizacao-btn-agendar:hover {
-    background: var(--cor-verde-hover);
+    background: var(--cor-primaria-hover);
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(24, 91, 70, 0.15);
+    box-shadow: 0 8px 20px rgba(88, 71, 58, 0.15);
 }
 
 .localizacao-btn-agendar:active {
@@ -2360,7 +2493,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 .footer-section {
     padding-inline: 40px;
 
-    background: #58473a;
+    background: var(--cor-primaria);
     color: var(--cor-fundo);
 }
 
@@ -2404,7 +2537,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .footer-brand h2 span {
-    color: #b7bb93;
+    color: #d5b7a9;
 }
 
 .footer-specialty {
@@ -2510,7 +2643,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 
     margin-top: 4px;
 
-    color: #b7bb93;
+    color: #d5b7a9;
 }
 
 .footer-contact p small {
@@ -2544,7 +2677,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .footer-cta:hover {
-    background: #e5e7d4;
+    background: #e9dcd3;
     transform: translateY(-2px);
 }
 
@@ -2629,7 +2762,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
     width: 60px;
     height: 60px;
 
-    background: var(--cor-verde);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
 
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -2637,7 +2770,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 
     font-size: 28px;
 
-    box-shadow: 0 8px 25px rgba(24, 91, 70, 0.22);
+    box-shadow: 0 8px 25px rgba(88, 71, 58, 0.22);
 
     opacity: 0;
     visibility: hidden;
@@ -2661,7 +2794,7 @@ body.menu-aberto .menu-hamburguer:focus-visible,
 }
 
 .whatsapp-float:hover {
-    background: var(--cor-verde-hover);
+    background: var(--cor-primaria-hover);
     transform: translateY(-4px) scale(1.04);
 }
 
@@ -2975,8 +3108,8 @@ body.menu-aberto .whatsapp-float {
         font-size: 15px;
     }
 
+    /* Card de formação: mantém as margens internas */
     .about-floating-card {
-        right: -12px;
         padding: 15px 18px;
     }
 
@@ -3057,7 +3190,8 @@ body.menu-aberto .whatsapp-float {
 
     .hero-section {
         width: 100%;
-        max-height: 1100px;
+        min-height: 0;
+        max-height: none;
         height: auto;
         margin: 100px auto 0;
         padding: 30px 0 24px;
@@ -3075,7 +3209,7 @@ body.menu-aberto .whatsapp-float {
 
     .hero-container {
         height: auto;
-        min-height: max(0px, calc(100svh - 154px));
+        min-height: max(0px, min(calc(100svh - 154px), clamp(740px, 105vw, 1000px) - 54px));
         padding-inline: 32px;
         justify-content: flex-start;
         gap: 30px;
@@ -3168,24 +3302,30 @@ body.menu-aberto .whatsapp-float {
         font-size: 13px;
     }
 
+    /* Card de formação no tablet */
     .about-floating-card {
-        right: -10px;
-        bottom: 20px;
-
-        padding: 13px 15px;
-        gap: 10px;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        padding: 15px;
+        gap: 12px;
     }
 
-    .about-floating-card > i {
-        font-size: 20px;
+    .about-card-icon {
+        width: 40px;
+        height: 40px;
     }
 
-    .about-floating-card strong {
+    .about-card-icon i {
+        font-size: 18px;
+    }
+
+    .about-floating-card .about-card-content strong {
         font-size: 13px;
     }
 
-    .about-floating-card span {
-        font-size: 11px;
+    .about-floating-card .about-card-university {
+        font-size: 10px;
     }
 
     /* Depoimentos */
@@ -3370,7 +3510,7 @@ body.menu-aberto .whatsapp-float {
 
     .hero-section {
         width: 100%;
-        min-height: calc(100svh - 88px);
+        min-height: 0;
         height: auto;
         margin: 88px auto 0;
         padding: 18px 0 16px;
@@ -3393,7 +3533,7 @@ body.menu-aberto .whatsapp-float {
 
     .hero-container {
         height: auto;
-        min-height: max(0px, calc(100svh - 122px));
+        min-height: max(0px, min(calc(100svh - 122px), clamp(740px, 210vw, 1000px) - 34px));
         padding-inline: 20px;
         justify-content: flex-start;
         gap: 26px;
@@ -3623,9 +3763,12 @@ body.menu-aberto .whatsapp-float {
         aspect-ratio: 4 / 4.7;
     }
 
+    /* Card integrado à fotografia no celular */
     .about-floating-card {
-        right: -8px;
-        bottom: 18px;
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        padding: 16px;
     }
 
     .about-content {
@@ -3970,7 +4113,7 @@ body.menu-aberto .whatsapp-float {
     }
 
     .hero-container {
-        min-height: max(0px, calc(100svh - 118px));
+        min-height: max(0px, min(calc(100svh - 118px), clamp(740px, 210vw, 1000px) - 34px));
         padding-inline: 18px;
         gap: 24px;
     }
@@ -4096,19 +4239,31 @@ body.menu-aberto .whatsapp-float {
         aspect-ratio: 4 / 4.8;
     }
 
+    /* Card compacto em celulares menores */
     .about-floating-card {
-        right: -5px;
-        bottom: 15px;
-
-        padding: 12px 14px;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 12px;
+        gap: 10px;
     }
 
-    .about-floating-card strong {
+    .about-card-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .about-card-icon i {
+        font-size: 16px;
+    }
+
+    .about-floating-card .about-card-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .about-floating-card .about-card-content strong {
         font-size: 12px;
-    }
-
-    .about-floating-card span {
-        font-size: 10px;
     }
 
     .about-name {
@@ -4372,11 +4527,11 @@ body.menu-aberto .whatsapp-float {
 
     .hero-section {
         margin-top: 84px;
-        min-height: calc(100svh - 84px);
+        min-height: 0;
     }
 
     .hero-container {
-        min-height: max(0px, calc(100svh - 114px));
+        min-height: max(0px, min(calc(100svh - 114px), clamp(740px, 210vw, 1000px) - 34px));
         padding-inline: 15px;
     }
 
@@ -4412,6 +4567,16 @@ body.menu-aberto .whatsapp-float {
     .feature-icon {
         width: 29px;
         height: 29px;
+    }
+
+    /* Formação profissional em telas compactas */
+    .about-card-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .about-floating-card .about-card-university {
+        font-size: 10px;
     }
 
     .coverflow-ready .feedback-card {
@@ -4493,7 +4658,7 @@ body.menu-aberto .whatsapp-float {
 
     .hero-section {
         min-height: 650px;
-        max-height: 1100px;
+        max-height: none;
 
         padding-top: 24px;
 
@@ -4517,10 +4682,33 @@ body.menu-aberto .whatsapp-float {
 }
 
 
+/* Tablets muito verticais: evita ampliação excessiva da fotografia. */
+@media (min-width: 769px) and (max-width: 992px) and (max-aspect-ratio: 3/4) {
+    .hero-section {
+        background-position: right center;
+    }
+    .hero-content {
+        max-width: 49%;
+    }
+    .hero-title {
+        font-size: clamp(36px, 5vw, 48px);
+    }
+}
+
 /* ========================================
    AJUSTES DE ACESSIBILIDADE
 ======================================== */
 
+
+/* Zoom discreto da fotografia apenas com mouse */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .about-image-wrapper:hover .about-image-frame img {
+        transform: scale(1.025);
+    }
+
+}
 
 /* Evita efeitos de hover presos no celular */
 
@@ -4532,8 +4720,7 @@ body.menu-aberto .whatsapp-float {
     .localizacao-btn-agendar:hover,
     .footer-cta:hover,
     .footer-social a:hover,
-    .whatsapp-float:hover,
-    .about-floating-card:hover {
+    .whatsapp-float:hover {
         transform: none;
     }
 
@@ -4549,8 +4736,8 @@ body.menu-aberto .whatsapp-float {
     }
 
     .feature-item:hover .feature-icon {
-        background: rgba(164, 168, 126, 0.14);
-        color: var(--cor-verde);
+        background: rgba(185, 154, 141, 0.14);
+        color: var(--cor-primaria);
         transform: none;
     }
 
@@ -4576,9 +4763,6 @@ body.menu-aberto .whatsapp-float {
         background: rgba(249, 246, 240, 0.94);
     }
 
-    .about-floating-card {
-        background: var(--cor-fundo);
-    }
 
 }
 
@@ -4665,4 +4849,131 @@ html:not(.js) .whatsapp-float {
     visibility: visible;
     pointer-events: auto;
     transform: none;
+}
+
+
+
+@media (max-width: 480px) {
+
+    /* Enquadramento da fotografia */
+
+    .hero-section {
+    background-size: cover;
+    background-position: 65% 75%;
+}
+
+    /* Degradê concentrado na lateral esquerda */
+
+    .hero-section::before {
+        background: linear-gradient(
+            90deg,
+            rgba(226, 211, 196, 0.95) 0%,
+            rgba(226, 211, 196, 0.75) 30%,
+            rgba(226, 211, 196, 0.15) 50%,
+            transparent 65%
+        );
+    }
+
+    /* Posicionamento do conteúdo */
+
+   .hero-content {
+    width: 100%;
+    max-width: 65%;
+    padding-top: 25px;
+}
+
+    /* Identificação da especialidade */
+
+    .hero-badge {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        color: #695448;
+        margin-bottom: 18px;
+    }
+
+    /* Título principal */
+
+    .hero-title {
+        font-size: clamp(28px, 7.6vw, 36px);
+        line-height: 1.12;
+        letter-spacing: -1.2px;
+        font-weight: 600;
+        color: #49382e;
+        margin-bottom: 20px;
+    }
+
+    .hero-title .highlight {
+        color: #945959;
+    }
+
+    /* Descrição */
+
+    .hero-description {
+        max-width: 78%;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #514239;
+        margin-bottom: 24px;
+    }
+
+    /* Botões */
+
+    .hero-actions {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+        min-height: 44px;
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   FLUIDEZ DO MENU MOBILE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .menu-mobile {
+        transition:
+            clip-path 0.5s var(--motion-menu),
+            visibility 0s linear 0.5s;
+    }
+
+    .menu-mobile.active {
+        transition:
+            clip-path 0.5s var(--motion-menu),
+            visibility 0s;
+    }
+
+    body.menu-aberto header {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+
+        transition: none;
+    }
+
+    .menu-hamburguer span {
+        transition: transform 0.3s ease;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-mobile,
+    .menu-mobile.active,
+    .menu-hamburguer span {
+        transition: none !important;
+    }
+
 }
