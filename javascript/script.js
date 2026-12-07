@@ -1,9 +1,5 @@
 "use strict";
 
-/* ========================================
-   INICIALIZAÇÃO
-======================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
 
     const html = document.documentElement;
@@ -17,6 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const mobile = window.matchMedia("(max-width: 768px)");
     const menuMobile = window.matchMedia("(max-width: 1100px)");
+    const heroMobile = window.matchMedia("(max-width: 1100px)");
+
     const reduzirMovimento = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
@@ -40,17 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
     let frameScroll = false;
 
     function atualizarMedidas() {
-
         limiteWhatsapp = hero
             ? hero.offsetHeight * 0.65
             : 450;
 
         atualizarCabecalho();
-
     }
 
     function atualizarCabecalho() {
-
         frameScroll = false;
 
         if (body.classList.contains("menu-aberto")) return;
@@ -63,11 +58,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "show",
             scroll > limiteWhatsapp
         );
-
     }
 
     window.addEventListener("scroll", () => {
-
         if (frameScroll) return;
 
         frameScroll = true;
@@ -83,11 +76,9 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("load", atualizarMedidas);
 
     if (hero && "ResizeObserver" in window) {
-
         const observadorHero = new ResizeObserver(atualizarMedidas);
 
         observadorHero.observe(hero);
-
     }
 
     atualizarMedidas();
@@ -98,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ======================================== */
 
     function navegar(destino, href) {
-
         if (!destino) return;
 
         destino.scrollIntoView({
@@ -107,31 +97,22 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (href && location.hash !== href) {
-
             history.pushState(null, "", href);
-
         }
-
     }
 
     function focarDestino(destino) {
-
         if (!destino) return;
 
         if (!destino.hasAttribute("tabindex")) {
-
             destino.setAttribute("tabindex", "-1");
 
             destino.addEventListener("blur", () => {
-
                 destino.removeAttribute("tabindex");
-
             }, { once: true });
-
         }
 
         destino.focus({ preventScroll: true });
-
     }
 
 
@@ -153,11 +134,11 @@ document.addEventListener("DOMContentLoaded", () => {
         let focoAnterior = null;
         let estilosAnteriores = {};
         let bloqueados = [];
-
         let finalizarFechamento = null;
 
-        function atualizarOrigem() {
+        /* Origem da expansão circular */
 
+        function atualizarOrigem() {
             const rect = botao.getBoundingClientRect();
 
             menu.style.setProperty(
@@ -169,16 +150,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 "--menu-y",
                 `${rect.top + rect.height / 2}px`
             );
-
         }
 
-        function bloquearPagina() {
+        /* Bloqueia a rolagem */
 
+        function bloquearPagina() {
             scrollAnterior = window.scrollY;
 
             const propriedades = [
-                "position", "top", "left",
-                "right", "width", "overflow"
+                "position",
+                "top",
+                "left",
+                "right",
+                "width",
+                "overflow"
             ];
 
             estilosAnteriores = Object.fromEntries(
@@ -195,20 +180,18 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             bloqueados = Array.from(body.children).filter(el =>
-
                 el !== menu &&
                 el !== header &&
                 !["SCRIPT", "STYLE", "LINK"].includes(el.tagName) &&
                 !el.hasAttribute("inert")
-
             );
 
             bloqueados.forEach(el => el.inert = true);
-
         }
 
-        function liberarPagina() {
+        /* Restaura a rolagem */
 
+        function liberarPagina() {
             Object.assign(body.style, estilosAnteriores);
 
             bloqueados.forEach(el => el.inert = false);
@@ -222,11 +205,11 @@ document.addEventListener("DOMContentLoaded", () => {
             window.scrollTo(0, scrollAnterior);
 
             html.style.scrollBehavior = comportamento;
-
         }
 
-        function abrir() {
+        /* Abre o menu */
 
+        function abrir() {
             if (estado !== "fechado" || !menuMobile.matches) return;
 
             atualizarOrigem();
@@ -250,27 +233,19 @@ document.addEventListener("DOMContentLoaded", () => {
             menu.scrollTop = 0;
 
             requestAnimationFrame(() => {
-
                 if (estado === "aberto") {
-
                     links[0]?.focus({ preventScroll: true });
-
                 }
-
             });
-
         }
+
+        /* Fecha o menu sem piscar o cabeçalho */
 
         function fechar(destino = null, href = null, imediato = false) {
 
             if (estado !== "aberto") return;
 
             estado = "fechando";
-
-            /*
-               O cabeçalho permanece no estado aberto
-               enquanto o círculo está se fechando.
-            */
 
             botao.focus({ preventScroll: true });
 
@@ -282,7 +257,6 @@ document.addEventListener("DOMContentLoaded", () => {
             let temporizador;
 
             function concluir() {
-
                 if (estado !== "fechando") return;
 
                 clearTimeout(temporizador);
@@ -303,12 +277,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 atualizarCabecalho();
 
                 if (destino) {
-
                     requestAnimationFrame(() => {
-
                         navegar(destino, href);
                         focarDestino(destino);
-
                     });
 
                 } else if (menuMobile.matches) {
@@ -318,24 +289,18 @@ document.addEventListener("DOMContentLoaded", () => {
                         : botao;
 
                     foco.focus({ preventScroll: true });
-
                 }
 
                 focoAnterior = null;
-
             }
 
             function terminou(evento) {
-
                 if (
                     evento.target === menu &&
                     evento.propertyName.includes("clip-path")
                 ) {
-
                     concluir();
-
                 }
-
             }
 
             finalizarFechamento = concluir;
@@ -345,80 +310,62 @@ document.addEventListener("DOMContentLoaded", () => {
             menu.classList.remove("active");
 
             if (reduzirMovimento.matches || imediato) {
-
                 concluir();
 
             } else {
 
-                // Segurança caso o transitionend não seja disparado.
-                temporizador = setTimeout(concluir, 600);
+                // Segurança caso a transição não dispare o evento.
 
+                temporizador = setTimeout(concluir, 850);
             }
-
         }
 
         botao.addEventListener("click", () => {
-
             if (estado === "fechado") abrir();
-
             else if (estado === "aberto") fechar();
-
         });
 
         links.forEach(link => {
-
             link.addEventListener("click", evento => {
 
                 const href = link.getAttribute("href");
 
                 if (!href?.startsWith("#")) {
-
                     fechar();
-
                     return;
-
                 }
 
                 const destino = document.getElementById(href.slice(1));
 
                 if (!destino) {
-
                     fechar();
-
                     return;
-
                 }
 
                 evento.preventDefault();
 
                 fechar(destino, href);
-
             });
-
         });
+
+        /* Navegação por teclado */
 
         document.addEventListener("keydown", evento => {
 
             if (estado === "fechando") {
-
                 if (evento.key === "Tab") {
-
                     evento.preventDefault();
-
                 }
 
                 return;
-
             }
 
             if (estado !== "aberto") return;
 
             if (evento.key === "Escape") {
-
                 evento.preventDefault();
-
                 fechar();
-
+                return;
             }
 
             if (evento.key !== "Tab") return;
@@ -430,60 +377,52 @@ document.addEventListener("DOMContentLoaded", () => {
                 evento.shiftKey &&
                 document.activeElement === primeiro
             ) {
-
                 evento.preventDefault();
-
                 ultimo.focus();
 
             } else if (
                 !evento.shiftKey &&
                 document.activeElement === ultimo
             ) {
-
                 evento.preventDefault();
-
                 primeiro.focus();
-
             }
-
         });
 
         menuMobile.addEventListener("change", () => {
-
             if (menuMobile.matches) return;
 
-            if (estado === "aberto") fechar(null, null, true);
+            if (estado === "aberto") {
+                fechar(null, null, true);
 
-            else if (estado === "fechando") finalizarFechamento?.();
-
+            } else if (estado === "fechando") {
+                finalizarFechamento?.();
+            }
         });
 
         window.addEventListener("popstate", () => {
+            if (estado === "aberto") {
+                fechar(null, null, true);
 
-            if (estado === "aberto") fechar(null, null, true);
-
-            else if (estado === "fechando") finalizarFechamento?.();
-
+            } else if (estado === "fechando") {
+                finalizarFechamento?.();
+            }
         });
 
         reduzirMovimento.addEventListener("change", () => {
-
             if (reduzirMovimento.matches && estado === "fechando") {
-
                 finalizarFechamento?.();
-
             }
-
         });
 
         menu.inert = true;
         menu.setAttribute("aria-hidden", "true");
-
     }
 
 
     /* ========================================
        DIFERENCIAIS DA HERO
+       TABLET E MOBILE
     ======================================== */
 
     function iniciarDiferenciais() {
@@ -519,51 +458,45 @@ document.addEventListener("DOMContentLoaded", () => {
         let inicioY = 0;
         let geracao = 0;
 
+        /* Atualiza o diferencial ativo */
+
         function atualizar() {
 
             itens.forEach((item, i) => {
-
                 const ativo = i === indice;
 
                 item.classList.toggle("is-active", ativo);
 
-                item.inert = mobile.matches && !ativo;
+                item.inert = heroMobile.matches && !ativo;
 
-                if (mobile.matches) {
-
+                if (heroMobile.matches) {
                     item.setAttribute("aria-hidden", String(!ativo));
 
                 } else {
-
                     item.removeAttribute("aria-hidden");
-
                 }
-
             });
 
             indicadores.forEach((indicador, i) => {
-
                 indicador.classList.toggle("is-active", i === indice);
 
                 if (i === indice) {
-
                     indicador.setAttribute("aria-current", "true");
 
                 } else {
-
                     indicador.removeAttribute("aria-current");
-
                 }
-
             });
-
         }
+
+        /* Deslocamento horizontal */
 
         function posicionar(animar = true) {
 
             const atual = ++geracao;
 
-            const semAnimacao = !animar || reduzirMovimento.matches;
+            const semAnimacao =
+                !animar || reduzirMovimento.matches;
 
             track.classList.toggle("no-transition", semAnimacao);
 
@@ -571,36 +504,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 `translate3d(-${posicao * 100}%, 0, 0)`;
 
             if (semAnimacao) {
-
                 requestAnimationFrame(() => {
-
                     requestAnimationFrame(() => {
-
                         if (atual === geracao) {
-
                             track.classList.remove("no-transition");
-
                         }
-
                     });
-
                 });
-
             }
-
         }
 
         function parar() {
-
             clearTimeout(timer);
-
             timer = null;
-
         }
 
-        function podeRotacionar() {
+        /* Condições para reprodução automática */
 
-            return mobile.matches &&
+        function podeRotacionar() {
+            return heroMobile.matches &&
                 !pausado &&
                 !animando &&
                 !interagindo &&
@@ -610,52 +532,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 !document.hidden &&
                 !reduzirMovimento.matches &&
                 !body.classList.contains("menu-aberto");
-
         }
 
         function programar() {
-
             parar();
 
             if (!podeRotacionar()) return;
 
             timer = setTimeout(() => {
-
                 if (podeRotacionar()) mover(1);
-
             }, 5000);
-
         }
 
-        function finalizar() {
+        /* Finaliza a transição e mantém o loop */
 
+        function finalizar() {
             clearTimeout(timerTransicao);
 
             if (!animando) return;
 
             if (posicao === 0) {
-
                 posicao = total;
-
                 posicionar(false);
 
             } else if (posicao === total + 1) {
-
                 posicao = 1;
-
                 posicionar(false);
-
             }
 
             animando = false;
 
             programar();
-
         }
 
         function animarPara(novaPosicao, novoIndice) {
 
-            if (!mobile.matches || animando) return;
+            if (!heroMobile.matches || animando) return;
 
             parar();
 
@@ -667,45 +579,35 @@ document.addEventListener("DOMContentLoaded", () => {
             posicionar();
 
             if (reduzirMovimento.matches) {
-
                 finalizar();
 
             } else {
-
                 timerTransicao = setTimeout(finalizar, 750);
-
             }
-
         }
 
         function mover(direcao) {
-
             animarPara(
                 posicao + direcao,
                 normalizar(indice + direcao, total)
             );
-
         }
 
         function selecionar(i) {
-
             if (i === indice) return;
 
             if (indice === total - 1 && i === 0) {
-
                 mover(1);
 
             } else if (indice === 0 && i === total - 1) {
-
                 mover(-1);
 
             } else {
-
                 animarPara(i + 1, i);
-
             }
-
         }
+
+        /* Clones para o carrossel infinito */
 
         function criarClone(item) {
 
@@ -720,14 +622,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             clone.removeAttribute("id");
 
-            $$("[id]", clone).forEach(el => el.removeAttribute("id"));
+            $$("[id]", clone).forEach(el => {
+                el.removeAttribute("id");
+            });
 
             return clone;
-
         }
 
         function atualizarPausa() {
-
             if (!pausa) return;
 
             pausa.disabled = reduzirMovimento.matches;
@@ -742,8 +644,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? "Retomar diferenciais automáticos"
                     : "Pausar diferenciais automáticos"
             );
-
         }
+
+        /* Configuração responsiva */
 
         function configurar() {
 
@@ -757,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             $$(".feature-clone", track).forEach(el => el.remove());
 
-            if (mobile.matches) {
+            if (heroMobile.matches) {
 
                 track.prepend(criarClone(itens[total - 1]));
                 track.append(criarClone(itens[0]));
@@ -769,86 +672,66 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
 
                 track.classList.add("no-transition");
-
                 track.style.removeProperty("transform");
-
             }
 
             atualizar();
             atualizarPausa();
             programar();
-
         }
 
         track.addEventListener("transitionend", evento => {
-
             if (
                 evento.target === track &&
                 evento.propertyName === "transform"
             ) {
-
                 finalizar();
-
             }
-
         });
 
         indicadores.forEach((botao, i) => {
-
             botao.addEventListener("click", () => selecionar(i));
-
         });
 
         pausa?.addEventListener("click", () => {
-
             pausado = !pausado;
 
             atualizarPausa();
             programar();
-
         });
 
-        container.addEventListener("pointerenter", evento => {
+        /* Pausa durante interação */
 
+        container.addEventListener("pointerenter", evento => {
             if (evento.pointerType !== "mouse") return;
 
             mouseSobre = true;
-
             parar();
-
         });
 
         container.addEventListener("pointerleave", evento => {
-
             if (evento.pointerType !== "mouse") return;
 
             mouseSobre = false;
-
             programar();
-
         });
 
         container.addEventListener("focusin", () => {
-
             focoDentro = true;
-
             parar();
-
         });
 
         container.addEventListener("focusout", evento => {
-
             if (container.contains(evento.relatedTarget)) return;
 
             focoDentro = false;
-
             programar();
-
         });
 
-        viewport.addEventListener("touchstart", evento => {
+        /* Gestos de toque */
 
-            if (!mobile.matches || evento.touches.length !== 1) return;
+        viewport.addEventListener("touchstart", evento => {
+            if (!heroMobile.matches || evento.touches.length !== 1) return;
 
             inicioX = evento.touches[0].clientX;
             inicioY = evento.touches[0].clientY;
@@ -868,60 +751,49 @@ document.addEventListener("DOMContentLoaded", () => {
             const toque = evento.changedTouches[0];
 
             if (!toque) {
-
                 programar();
-
                 return;
-
             }
 
             const x = toque.clientX - inicioX;
             const y = toque.clientY - inicioY;
 
-            if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.3) {
-
+            if (
+                Math.abs(x) > 40 &&
+                Math.abs(x) > Math.abs(y) * 1.3
+            ) {
                 mover(x < 0 ? 1 : -1);
 
             } else {
-
                 programar();
-
             }
 
         }, { passive: true });
 
         viewport.addEventListener("touchcancel", () => {
-
             interagindo = false;
-
             programar();
 
         }, { passive: true });
 
         container.addEventListener("keydown", evento => {
-
-            if (!mobile.matches) return;
+            if (!heroMobile.matches) return;
 
             if (evento.key === "ArrowRight") {
-
                 evento.preventDefault();
-
                 mover(1);
 
             } else if (evento.key === "ArrowLeft") {
-
                 evento.preventDefault();
-
                 mover(-1);
-
             }
-
         });
+
+        /* Pausa quando estiver fora da tela */
 
         if ("IntersectionObserver" in window) {
 
             const observador = new IntersectionObserver(([entrada]) => {
-
                 visivel = entrada.isIntersecting;
 
                 programar();
@@ -929,7 +801,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }, { threshold: 0.2 });
 
             observador.observe(container);
-
         }
 
         document.addEventListener("visibilitychange", programar);
@@ -939,12 +810,11 @@ document.addEventListener("DOMContentLoaded", () => {
             attributeFilter: ["class"]
         });
 
-        mobile.addEventListener("change", configurar);
+        heroMobile.addEventListener("change", configurar);
 
         reduzirMovimento.addEventListener("change", configurar);
 
         configurar();
-
     }
 
 
@@ -974,6 +844,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const dots = [];
 
+        /* Atualiza posição, profundidade e rotação */
+
         function atualizar() {
 
             const rotacao = mobile.matches ? 23 : 27;
@@ -981,78 +853,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
             cards.forEach((card, i) => {
 
-                let distancia = i - indice;
+                let offset = i - indice;
 
-                if (distancia > total / 2) distancia -= total;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
 
-                if (distancia < -total / 2) distancia += total;
-
-                const abs = Math.abs(distancia);
+                const distancia = Math.abs(offset);
                 const ativo = distancia === 0;
-                const distante = abs > 1;
 
-                const offset = Math.max(-2, Math.min(2, distancia));
+                const escala = ativo
+                    ? 1
+                    : distancia === 1 ? 0.93 : 0.84;
 
-                const propriedades = {
+                const opacidade = ativo
+                    ? 1
+                    : distancia === 1 ? 0.78 : 0.20;
 
-                    "--offset": offset,
-                    "--depth": abs * profundidade,
-                    "--rotation": `${-offset * rotacao}deg`,
-                    "--scale": ativo ? 1 : distante ? 0.84 : 0.93,
-                    "--opacity": ativo ? 1 : distante ? 0.20 : 0.78,
-                    "--layer": total + 2 - abs
+                card.style.setProperty("--offset", offset);
 
-                };
+                card.style.setProperty(
+                    "--depth",
+                    `${-distancia * profundidade}px`
+                );
 
-                Object.entries(propriedades).forEach(([prop, valor]) => {
+                card.style.setProperty(
+                    "--rotation",
+                    `${-offset * rotacao}deg`
+                );
 
-                    card.style.setProperty(prop, valor);
-
-                });
+                card.style.setProperty("--scale", escala);
+                card.style.setProperty("--opacity", opacidade);
+                card.style.setProperty("--layer", total - distancia);
 
                 card.classList.toggle("is-active", ativo);
-                card.classList.toggle("is-distant", distante);
+                card.classList.toggle("is-distant", distancia > 1);
 
-                card.setAttribute("aria-hidden", String(!ativo));
-
+                card.setAttribute(
+                    "aria-hidden",
+                    String(!ativo)
+                );
             });
 
             dots.forEach((dot, i) => {
-
                 dot.classList.toggle("active", i === indice);
 
                 if (i === indice) {
-
                     dot.setAttribute("aria-current", "true");
 
                 } else {
-
                     dot.removeAttribute("aria-current");
-
                 }
-
             });
 
             if (contador) {
-
                 contador.textContent =
                     `${formatar(indice + 1)} / ${formatar(total)}`;
-
             }
-
         }
 
-        function selecionar(i) {
-
-            const novo = normalizar(i, total);
-
-            if (novo === indice) return;
-
-            indice = novo;
-
+        function selecionar(novoIndice) {
+            indice = normalizar(novoIndice, total);
             atualizar();
-
         }
+
+        /* Indicadores */
 
         if (containerDots) {
 
@@ -1065,58 +929,56 @@ document.addEventListener("DOMContentLoaded", () => {
                 dot.type = "button";
                 dot.className = "carousel-dot";
 
-                dot.setAttribute("aria-label", `Exibir depoimento ${i + 1}`);
-                dot.setAttribute("aria-controls", "feedbacksGrid");
+                dot.setAttribute(
+                    "aria-label",
+                    `Exibir depoimento ${i + 1}`
+                );
 
                 dot.addEventListener("click", () => selecionar(i));
 
                 containerDots.append(dot);
 
                 dots.push(dot);
-
             });
-
         }
 
-        anterior?.addEventListener("click", () => selecionar(indice - 1));
+        /* Navegação pelas setas */
 
-        proximo?.addEventListener("click", () => selecionar(indice + 1));
+        anterior?.addEventListener("click", () => {
+            selecionar(indice - 1);
+        });
 
-        if (anterior) anterior.disabled = total < 2;
-        if (proximo) proximo.disabled = total < 2;
+        proximo?.addEventListener("click", () => {
+            selecionar(indice + 1);
+        });
+
+        /* Clique nos cards laterais */
 
         cards.forEach((card, i) => {
-
-            card.setAttribute("role", "group");
-            card.setAttribute("aria-roledescription", "depoimento");
-            card.setAttribute("aria-label", `${i + 1} de ${total}`);
 
             card.addEventListener("click", () => {
 
                 if (performance.now() < bloquearClique) return;
 
-                if (!card.classList.contains("is-distant")) {
-
-                    selecionar(i);
-
-                }
-
+                selecionar(i);
             });
-
         });
+
+        /* Deslizar os depoimentos */
 
         grid.addEventListener("pointerdown", evento => {
 
             if (!evento.isPrimary) return;
 
-            if (evento.pointerType === "mouse" && evento.button !== 0) return;
+            if (evento.pointerType === "mouse" && evento.button !== 0) {
+                return;
+            }
 
             inicio = {
                 x: evento.clientX,
                 y: evento.clientY,
                 id: evento.pointerId
             };
-
         });
 
         grid.addEventListener("pointermove", evento => {
@@ -1126,28 +988,28 @@ document.addEventListener("DOMContentLoaded", () => {
             const x = evento.clientX - inicio.x;
             const y = evento.clientY - inicio.y;
 
-            if (Math.abs(x) < 55 || Math.abs(x) < Math.abs(y) * 1.3) return;
+            if (
+                Math.abs(x) < 55 ||
+                Math.abs(x) < Math.abs(y) * 1.3
+            ) return;
 
             inicio = null;
 
             bloquearClique = performance.now() + 450;
 
             selecionar(indice + (x < 0 ? 1 : -1));
-
         });
 
         function finalizarGesto(evento) {
-
             if (inicio?.id === evento.pointerId) {
-
                 inicio = null;
-
             }
-
         }
 
         window.addEventListener("pointerup", finalizarGesto);
         window.addEventListener("pointercancel", finalizarGesto);
+
+        /* Acessibilidade por teclado */
 
         grid.addEventListener("keydown", evento => {
 
@@ -1163,7 +1025,6 @@ document.addEventListener("DOMContentLoaded", () => {
             evento.preventDefault();
 
             selecionar(destinos[evento.key]);
-
         });
 
         mobile.addEventListener("change", atualizar);
@@ -1174,7 +1035,6 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizar();
 
         grid.classList.add("coverflow-ready");
-
     }
 
 
@@ -1185,12 +1045,14 @@ document.addEventListener("DOMContentLoaded", () => {
     function iniciarRevelacoes() {
 
         const elementos = $$(`
+
             .scroll-reveal,
             .about-image-wrapper,
             .about-content,
             #feedbacks .container-topo,
             #duvidas .container-topo,
             .secao-faixas .container-topo
+
         `).filter(el => !el.closest(".faixa-bloco"));
 
         function revelar(el) {
@@ -1198,31 +1060,24 @@ document.addEventListener("DOMContentLoaded", () => {
             el.classList.add("reveal");
 
             if (el.matches("#feedbacks .container-topo")) {
-
                 el.closest("#feedbacks")?.classList.add("reveal");
-
             }
 
             if (el.matches("#duvidas .container-topo")) {
-
                 el.closest("#duvidas")?.classList.add("reveal");
-
             }
 
             if (el.matches(".secao-faixas .container-topo")) {
-
                 el.closest(".secao-faixas")?.classList.add("ativo");
-
             }
-
         }
 
-        if (!("IntersectionObserver" in window) || reduzirMovimento.matches) {
-
+        if (
+            !("IntersectionObserver" in window) ||
+            reduzirMovimento.matches
+        ) {
             elementos.forEach(revelar);
-
             return;
-
         }
 
         const observador = new IntersectionObserver(entradas => {
@@ -1234,7 +1089,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 revelar(entrada.target);
 
                 observador.unobserve(entrada.target);
-
             });
 
         }, {
@@ -1244,30 +1098,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         elementos.forEach(el => {
 
+            // Evita animações duplicadas em elementos internos.
+
             const possuiPai = elementos.some(outro =>
-
                 outro !== el && outro.contains(el)
-
             );
 
             if (possuiPai) {
-
                 revelar(el);
-
                 return;
-
             }
 
             const rect = el.getBoundingClientRect();
 
             if (rect.top < window.innerHeight - 35) {
-
                 revelar(el);
 
             } else {
-
                 observador.observe(el);
-
             }
 
             el.addEventListener("focusin", () => {
@@ -1277,7 +1125,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 observador.unobserve(el);
 
             }, { once: true });
-
         });
 
         reduzirMovimento.addEventListener("change", () => {
@@ -1287,14 +1134,13 @@ document.addEventListener("DOMContentLoaded", () => {
             elementos.forEach(revelar);
 
             observador.disconnect();
-
         });
-
     }
 
 
     /* ========================================
-       ESPECIALIDADES - ENTRADAS LATERAIS
+       ESPECIALIDADES
+       ENTRADAS LATERAIS ALTERNADAS
     ======================================== */
 
     function iniciarEspecialidades() {
@@ -1306,23 +1152,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         cards.forEach((card, i) => {
 
-            card.classList.toggle("entra-direita", i % 2 === 0);
-            card.classList.toggle("entra-esquerda", i % 2 !== 0);
+            card.classList.toggle(
+                "entra-direita",
+                i % 2 === 0
+            );
 
+            card.classList.toggle(
+                "entra-esquerda",
+                i % 2 !== 0
+            );
         });
 
-        if (!("IntersectionObserver" in window) || reduzirMovimento.matches) {
-
+        if (
+            !("IntersectionObserver" in window) ||
+            reduzirMovimento.matches
+        ) {
             cards.forEach(card => card.classList.add("ativo"));
-
             return;
-
         }
 
-        /*
-           Marcadores independentes evitam que o
-           deslocamento lateral interfira na revelação.
-        */
+        /* Marcadores independentes para evitar piscadas */
 
         const marcadores = new Map();
 
@@ -1338,11 +1187,8 @@ document.addEventListener("DOMContentLoaded", () => {
             marcador.remove();
 
             if (!marcadores.size) {
-
                 observadorTamanho?.disconnect();
-
             }
-
         }
 
         const observador = new IntersectionObserver(entradas => {
@@ -1356,7 +1202,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 card?.classList.add("ativo");
 
                 remover(entrada.target);
-
             });
 
         }, {
@@ -1368,23 +1213,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             frame = false;
 
-            // Primeiro lê todas as medidas, depois altera o DOM.
-
-            const medidas = Array.from(marcadores, ([marcador, card]) => ({
-
-                marcador,
-
-                top: card.offsetTop +
-                    Math.min(card.offsetHeight * 0.12, 70)
-
-            }));
+            const medidas = Array.from(
+                marcadores,
+                ([marcador, card]) => ({
+                    marcador,
+                    top: card.offsetTop +
+                        Math.min(card.offsetHeight * 0.12, 70)
+                })
+            );
 
             medidas.forEach(({ marcador, top }) => {
-
                 marcador.style.top = `${top}px`;
-
             });
-
         }
 
         function solicitarAtualizacao() {
@@ -1394,17 +1234,16 @@ document.addEventListener("DOMContentLoaded", () => {
             frame = true;
 
             requestAnimationFrame(atualizarMarcadores);
-
         }
 
         cards.forEach(card => {
 
-            if (card.getBoundingClientRect().top < window.innerHeight - 45) {
-
+            if (
+                card.getBoundingClientRect().top <
+                window.innerHeight - 45
+            ) {
                 card.classList.add("ativo");
-
                 return;
-
             }
 
             const marcador = document.createElement("span");
@@ -1428,24 +1267,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 card.classList.add("ativo");
 
-                if (marcadores.has(marcador)) remover(marcador);
+                if (marcadores.has(marcador)) {
+                    remover(marcador);
+                }
 
             }, { once: true });
-
         });
 
         atualizarMarcadores();
 
-        marcadores.forEach((_, marcador) => observador.observe(marcador));
+        marcadores.forEach((_, marcador) => {
+            observador.observe(marcador);
+        });
 
         if ("ResizeObserver" in window && marcadores.size) {
 
-            observadorTamanho = new ResizeObserver(solicitarAtualizacao);
+            observadorTamanho =
+                new ResizeObserver(solicitarAtualizacao);
 
             observadorTamanho.observe(wrapper);
 
-            cards.forEach(card => observadorTamanho.observe(card));
-
+            cards.forEach(card => {
+                observadorTamanho.observe(card);
+            });
         }
 
         window.addEventListener("resize", solicitarAtualizacao, {
@@ -1465,9 +1309,7 @@ document.addEventListener("DOMContentLoaded", () => {
             Array.from(marcadores.keys()).forEach(remover);
 
             observador.disconnect();
-
         });
-
     }
 
 
@@ -1488,17 +1330,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 perguntas.forEach(outra => {
 
                     if (outra !== pergunta && outra.open) {
-
                         outra.open = false;
-
                     }
-
                 });
-
             });
-
         });
-
     }
 
 
@@ -1533,9 +1369,7 @@ document.addEventListener("DOMContentLoaded", () => {
             evento.preventDefault();
 
             navegar(destino, href);
-
         });
-
     }
 
 
@@ -1567,10 +1401,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             sucesso = false;
 
-            console.error(`Erro em ${modulo.name}:`, erro);
-
+            console.error(
+                `Erro em ${modulo.name}:`,
+                erro
+            );
         }
-
     });
 
     // Evita esconder conteúdo caso algum módulo falhe.
