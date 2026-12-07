@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let frameScroll = false;
 
     function atualizarMedidas() {
+
         limiteWhatsapp = hero
             ? hero.offsetHeight * 0.65
             : 450;
@@ -104,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (href && location.hash !== href) {
+
             history.pushState(null, "", href);
         }
     }
@@ -117,7 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
             destino.setAttribute("tabindex", "-1");
 
             destino.addEventListener("blur", () => {
+
                 destino.removeAttribute("tabindex");
+
             }, { once: true });
         }
 
@@ -145,6 +149,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let bloqueados = [];
         let finalizarFechamento = null;
 
+
+        /* Origem da animação circular */
+
         function atualizarOrigem() {
 
             const rect = botao.getBoundingClientRect();
@@ -159,6 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${rect.top + rect.height / 2}px`
             );
         }
+
+
+        /* Bloqueio da rolagem */
 
         function bloquearPagina() {
 
@@ -196,14 +206,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 !el.hasAttribute("inert")
             );
 
-            bloqueados.forEach(el => el.inert = true);
+            bloqueados.forEach(el => {
+
+                el.inert = true;
+            });
         }
+
+
+        /* Restauração da rolagem */
 
         function liberarPagina() {
 
             Object.assign(body.style, estilosAnteriores);
 
-            bloqueados.forEach(el => el.inert = false);
+            bloqueados.forEach(el => {
+
+                el.inert = false;
+            });
 
             bloqueados = [];
 
@@ -216,6 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
             html.style.scrollBehavior = comportamento;
         }
 
+
+        /* Abertura */
+
         function abrir() {
 
             if (estado !== "fechado" || !menuMobile.matches) {
@@ -225,6 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
             atualizarOrigem();
 
             estado = "aberto";
+
             focoAnterior = document.activeElement;
 
             bloquearPagina();
@@ -232,12 +255,15 @@ document.addEventListener("DOMContentLoaded", () => {
             body.classList.add("menu-aberto");
 
             menu.inert = false;
+
             menu.removeAttribute("aria-hidden");
 
             menu.classList.add("active");
+
             botao.classList.add("ativo");
 
             botao.setAttribute("aria-expanded", "true");
+
             botao.setAttribute("aria-label", "Fechar menu");
 
             menu.scrollTop = 0;
@@ -245,10 +271,16 @@ document.addEventListener("DOMContentLoaded", () => {
             requestAnimationFrame(() => {
 
                 if (estado === "aberto") {
-                    links[0]?.focus({ preventScroll: true });
+
+                    links[0]?.focus({
+                        preventScroll: true
+                    });
                 }
             });
         }
+
+
+        /* Fechamento sem piscadas no cabeçalho */
 
         function fechar(
             destino = null,
@@ -263,6 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
             botao.focus({ preventScroll: true });
 
             menu.inert = true;
+
             menu.setAttribute("aria-hidden", "true");
 
             botao.setAttribute("aria-expanded", "false");
@@ -285,7 +318,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 body.classList.remove("menu-aberto");
 
                 botao.classList.remove("ativo");
-                botao.setAttribute("aria-label", "Abrir menu");
+
+                botao.setAttribute(
+                    "aria-label",
+                    "Abrir menu"
+                );
 
                 liberarPagina();
 
@@ -296,7 +333,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (destino) {
 
                     requestAnimationFrame(() => {
+
                         navegar(destino, href);
+
                         focarDestino(destino);
                     });
 
@@ -306,7 +345,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? focoAnterior
                         : botao;
 
-                    foco.focus({ preventScroll: true });
+                    foco.focus({
+                        preventScroll: true
+                    });
                 }
 
                 focoAnterior = null;
@@ -318,13 +359,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     evento.target === menu &&
                     evento.propertyName.includes("clip-path")
                 ) {
+
                     concluir();
                 }
             }
 
             finalizarFechamento = concluir;
 
-            menu.addEventListener("transitionend", terminou);
+            menu.addEventListener(
+                "transitionend",
+                terminou
+            );
 
             menu.classList.remove("active");
 
@@ -334,17 +379,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
-                // Segurança caso a transição não seja concluída.
-
-                temporizador = setTimeout(concluir, 600);
+                temporizador = setTimeout(
+                    concluir,
+                    600
+                );
             }
         }
 
+
+        /* Eventos do menu */
+
         botao.addEventListener("click", () => {
 
-            if (estado === "fechado") abrir();
+            if (estado === "fechado") {
 
-            else if (estado === "aberto") fechar();
+                abrir();
+
+            } else if (estado === "aberto") {
+
+                fechar();
+            }
         });
 
         links.forEach(link => {
@@ -354,7 +408,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 const href = link.getAttribute("href");
 
                 if (!href?.startsWith("#")) {
+
                     fechar();
+
                     return;
                 }
 
@@ -363,7 +419,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 if (!destino) {
+
                     fechar();
+
                     return;
                 }
 
@@ -373,11 +431,15 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
+
+        /* Acessibilidade pelo teclado */
+
         document.addEventListener("keydown", evento => {
 
             if (estado === "fechando") {
 
                 if (evento.key === "Tab") {
+
                     evento.preventDefault();
                 }
 
@@ -418,15 +480,19 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
+
+        /* Mudança de resolução */
+
         menuMobile.addEventListener("change", () => {
 
             if (menuMobile.matches) return;
 
             if (estado === "aberto") {
-                fechar(null, null, true);
-            }
 
-            else if (estado === "fechando") {
+                fechar(null, null, true);
+
+            } else if (estado === "fechando") {
+
                 finalizarFechamento?.();
             }
         });
@@ -437,6 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 reduzirMovimento.matches &&
                 estado === "fechando"
             ) {
+
                 finalizarFechamento?.();
             }
         });
@@ -444,6 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("popstate", () => {
 
             if (estado === "aberto") {
+
                 fechar(null, null, true);
             }
         });
@@ -503,9 +571,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 if (ativo) {
-                    indicador.setAttribute("aria-current", "true");
+
+                    indicador.setAttribute(
+                        "aria-current",
+                        "true"
+                    );
+
                 } else {
-                    indicador.removeAttribute("aria-current");
+
+                    indicador.removeAttribute(
+                        "aria-current"
+                    );
                 }
             });
 
@@ -531,7 +607,7 @@ document.addEventListener("DOMContentLoaded", () => {
         function podeRotacionar() {
 
             return (
-                mobile.matches &&
+                menuMobile.matches &&
                 configurado &&
                 !reduzirMovimento.matches &&
                 !document.hidden &&
@@ -582,6 +658,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+
+        /* Finalização da transição */
+
         function concluirTransicao() {
 
             clearTimeout(timerTransicao);
@@ -607,6 +686,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             agendar();
         }
+
+
+        /* Movimentação contínua */
 
         function mover(direcao) {
 
@@ -642,20 +724,29 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
+
+        /* Seleção pelos indicadores */
+
         function selecionar(novoIndice) {
 
             if (!configurado || animando) return;
 
-            novoIndice = normalizar(novoIndice, total);
+            novoIndice = normalizar(
+                novoIndice,
+                total
+            );
 
             if (novoIndice === indice) {
+
                 agendar();
+
                 return;
             }
 
             cancelarTimer();
 
             indice = novoIndice;
+
             posicao = indice + 1;
 
             atualizarIndicadores();
@@ -678,7 +769,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* Clones para passagem contínua */
+        /* Clones para passagem infinita */
 
         function criarClone(item) {
 
@@ -695,11 +786,15 @@ document.addEventListener("DOMContentLoaded", () => {
             clone.removeAttribute("id");
 
             $$("[id]", clone).forEach(el => {
+
                 el.removeAttribute("id");
             });
 
             return clone;
         }
+
+
+        /* Configuração responsiva */
 
         function configurar() {
 
@@ -710,22 +805,29 @@ document.addEventListener("DOMContentLoaded", () => {
             animando = false;
 
             $$(".feature-clone", track).forEach(clone => {
+
                 clone.remove();
             });
 
-            if (!mobile.matches) {
+            // Desktop: mantém os diferenciais estáticos.
+
+            if (!menuMobile.matches) {
 
                 configurado = false;
 
                 track.style.removeProperty("transform");
+
                 track.style.removeProperty("transition");
 
                 itens.forEach(item => {
+
                     item.classList.remove("is-active");
                 });
 
                 return;
             }
+
+            // Tablet e mobile: carrossel automático.
 
             const primeiro = criarClone(itens[0]);
 
@@ -757,6 +859,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 evento.target === track &&
                 evento.propertyName === "transform"
             ) {
+
                 concluirTransicao();
             }
         });
@@ -810,7 +913,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.addEventListener("touchstart", evento => {
 
-            if (!mobile.matches) return;
+            if (!menuMobile.matches) return;
 
             const toque = evento.changedTouches[0];
 
@@ -832,9 +935,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const toque = evento.changedTouches[0];
 
             const x = toque.clientX - inicioToque.x;
+
             const y = toque.clientY - inicioToque.y;
 
             inicioToque = null;
+
             tocando = false;
 
             if (
@@ -854,15 +959,19 @@ document.addEventListener("DOMContentLoaded", () => {
         container.addEventListener("touchcancel", () => {
 
             inicioToque = null;
+
             tocando = false;
 
             agendar();
 
         }, { passive: true });
 
+
+        /* Navegação pelo teclado */
+
         container.addEventListener("keydown", evento => {
 
-            if (!mobile.matches) return;
+            if (!menuMobile.matches) return;
 
             if (evento.key === "ArrowRight") {
 
@@ -888,22 +997,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     visivel = entradas[0].isIntersecting;
 
-                    if (visivel) agendar();
+                    if (visivel) {
 
-                    else cancelarTimer();
+                        agendar();
+
+                    } else {
+
+                        cancelarTimer();
+                    }
                 },
-                { threshold: 0.1 }
+                {
+                    threshold: 0.1
+                }
             );
 
             observador.observe(container);
         }
 
+
+        /* Suspende quando a página está oculta */
+
         document.addEventListener("visibilitychange", () => {
 
-            if (document.hidden) cancelarTimer();
+            if (document.hidden) {
 
-            else agendar();
+                cancelarTimer();
+
+            } else {
+
+                agendar();
+            }
         });
+
+
+        /* Integração com o menu mobile */
 
         const observadorMenu = new MutationObserver(() => {
 
@@ -918,20 +1045,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         observadorMenu.observe(body, {
+
             attributes: true,
+
             attributeFilter: ["class"]
         });
 
-        mobile.addEventListener("change", configurar);
+        menuMobile.addEventListener(
+            "change",
+            configurar
+        );
 
-        reduzirMovimento.addEventListener("change", configurar);
+        reduzirMovimento.addEventListener(
+            "change",
+            configurar
+        );
 
         configurar();
     }
 
 
     /* ========================================
-       DEPOIMENTOS — CARROSSEL 3D
+       DEPOIMENTOS — COVERFLOW 3D
     ======================================== */
 
     function iniciarDepoimentos() {
@@ -943,9 +1078,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const cards = $$(".feedback-card", grid);
 
         const anterior = $("#feedbackAnterior");
+
         const proximo = $("#feedbackProximo");
 
         const dots = $("#carouselDots");
+
         const contador = $("#feedbackCounter");
 
         const total = cards.length;
@@ -955,6 +1092,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let indice = 0;
 
         let inicio = null;
+
         let bloquearClique = 0;
 
         const indicadores = [];
@@ -1002,18 +1140,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 let offset = i - indice;
 
                 if (offset > total / 2) {
+
                     offset -= total;
                 }
 
                 if (offset < -total / 2) {
+
                     offset += total;
                 }
 
                 const distancia = Math.abs(offset);
 
-                const profundidade = telaMobile ? 90 : 115;
+                const profundidade = telaMobile
+                    ? 90
+                    : 115;
 
-                const rotacao = telaMobile ? 23 : 27;
+                const rotacao = telaMobile
+                    ? 23
+                    : 27;
 
                 const escala = distancia === 0
                     ? 1
@@ -1027,51 +1171,81 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? 0.78
                         : 0.20;
 
+
+                /* Posição horizontal */
+
                 card.style.setProperty(
                     "--offset",
                     offset
                 );
 
+
+                /* Profundidade com unidade correta */
+
                 card.style.setProperty(
                     "--depth",
-                    -distancia * profundidade
+                    `${-distancia * profundidade}px`
                 );
+
+
+                /* Rotação com unidade correta */
 
                 card.style.setProperty(
                     "--rotation",
-                    -offset * rotacao
+                    `${-offset * rotacao}deg`
                 );
+
+
+                /* Escala dos cards */
 
                 card.style.setProperty(
                     "--scale",
                     escala
                 );
 
+
+                /* Opacidade */
+
                 card.style.setProperty(
                     "--opacity",
                     opacidade
                 );
+
+
+                /* Ordem de sobreposição */
 
                 card.style.setProperty(
                     "--layer",
                     total - distancia
                 );
 
+
+                /* Card central */
+
                 card.classList.toggle(
                     "is-active",
                     distancia === 0
                 );
+
+
+                /* Cards distantes */
 
                 card.classList.toggle(
                     "is-distant",
                     distancia > 1
                 );
 
+
+                /* Acessibilidade */
+
                 card.setAttribute(
                     "aria-hidden",
                     distancia === 0 ? "false" : "true"
                 );
             });
+
+
+            /* Atualização dos indicadores */
 
             indicadores.forEach((indicador, i) => {
 
@@ -1089,9 +1263,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 } else {
 
-                    indicador.removeAttribute("aria-current");
+                    indicador.removeAttribute(
+                        "aria-current"
+                    );
                 }
             });
+
+
+            /* Atualização do contador */
 
             if (contador) {
 
@@ -1100,9 +1279,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+
+        /* Seleção de depoimento */
+
         function selecionar(novoIndice) {
 
-            indice = normalizar(novoIndice, total);
+            indice = normalizar(
+                novoIndice,
+                total
+            );
 
             atualizar();
         }
@@ -1132,6 +1317,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 if (i !== indice) {
+
                     selecionar(i);
                 }
             });
@@ -1150,8 +1336,11 @@ document.addEventListener("DOMContentLoaded", () => {
             ) return;
 
             inicio = {
+
                 x: evento.clientX,
+
                 y: evento.clientY,
+
                 id: evento.pointerId
             };
         });
@@ -1164,6 +1353,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ) return;
 
             const x = evento.clientX - inicio.x;
+
             const y = evento.clientY - inicio.y;
 
             if (
@@ -1175,7 +1365,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             bloquearClique = performance.now() + 450;
 
-            selecionar(indice + (x < 0 ? 1 : -1));
+            selecionar(
+                indice + (x < 0 ? 1 : -1)
+            );
         });
 
         function finalizarGesto(evento) {
@@ -1202,9 +1394,13 @@ document.addEventListener("DOMContentLoaded", () => {
         grid.addEventListener("keydown", evento => {
 
             const destinos = {
+
                 ArrowRight: indice + 1,
+
                 ArrowLeft: indice - 1,
+
                 Home: 0,
+
                 End: total - 1
             };
 
@@ -1215,9 +1411,18 @@ document.addEventListener("DOMContentLoaded", () => {
             selecionar(destinos[evento.key]);
         });
 
-        mobile.addEventListener("change", atualizar);
 
-        grid.setAttribute("role", "region");
+        /* Atualização responsiva */
+
+        mobile.addEventListener(
+            "change",
+            atualizar
+        );
+
+        grid.setAttribute(
+            "role",
+            "region"
+        );
 
         grid.setAttribute(
             "aria-roledescription",
@@ -1247,6 +1452,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         `).filter(el => !el.closest(".faixa-bloco"));
 
+
+        /* Revelação única dos elementos */
+
         function revelar(el) {
 
             el.classList.add("reveal");
@@ -1270,6 +1478,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+
+        /* Acessibilidade e compatibilidade */
+
         if (
             !("IntersectionObserver" in window) ||
             reduzirMovimento.matches
@@ -1280,6 +1491,9 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+
+        /* Observador de rolagem */
+
         const observador = new IntersectionObserver(
             entradas => {
 
@@ -1289,14 +1503,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     revelar(entrada.target);
 
-                    observador.unobserve(entrada.target);
+                    observador.unobserve(
+                        entrada.target
+                    );
                 });
             },
             {
                 threshold: 0.01,
+
                 rootMargin: "0px 0px -35px 0px"
             }
         );
+
+
+        /* Evita animações duplicadas */
 
         elementos.forEach(el => {
 
@@ -1333,6 +1553,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }, { once: true });
         });
 
+
+        /* Preferência por movimento reduzido */
+
         reduzirMovimento.addEventListener("change", () => {
 
             if (!reduzirMovimento.matches) return;
@@ -1351,9 +1574,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function iniciarEspecialidades() {
 
         const wrapper = $(".wrapper-faixas");
+
         const cards = $$(".faixa-bloco");
 
         if (!wrapper || !cards.length) return;
+
+
+        /* Direção alternada das animações */
 
         cards.forEach((card, i) => {
 
@@ -1368,12 +1595,16 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
+
+        /* Compatibilidade e acessibilidade */
+
         if (
             !("IntersectionObserver" in window) ||
             reduzirMovimento.matches
         ) {
 
             cards.forEach(card => {
+
                 card.classList.add("ativo");
             });
 
@@ -1386,7 +1617,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const marcadores = new Map();
 
         let frame = false;
+
         let observadorTamanho;
+
+
+        /* Remove marcadores já utilizados */
 
         function remover(marcador) {
 
@@ -1401,6 +1636,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 observadorTamanho?.disconnect();
             }
         }
+
+
+        /* Observador das especialidades */
 
         const observador = new IntersectionObserver(
             entradas => {
@@ -1420,9 +1658,13 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 threshold: 0,
+
                 rootMargin: "0px 0px -45px 0px"
             }
         );
+
+
+        /* Atualiza a posição dos marcadores */
 
         function atualizarMarcadores() {
 
@@ -1445,14 +1687,22 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+
+        /* Evita cálculos excessivos */
+
         function solicitarAtualizacao() {
 
             if (frame || !marcadores.size) return;
 
             frame = true;
 
-            requestAnimationFrame(atualizarMarcadores);
+            requestAnimationFrame(
+                atualizarMarcadores
+            );
         }
+
+
+        /* Criação dos marcadores */
 
         cards.forEach(card => {
 
@@ -1468,15 +1718,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const marcador = document.createElement("span");
 
-            marcador.setAttribute("aria-hidden", "true");
+            marcador.setAttribute(
+                "aria-hidden",
+                "true"
+            );
 
             marcador.style.cssText = `
+
                 position: absolute;
                 left: 50%;
                 width: 1px;
                 height: 1px;
                 opacity: 0;
                 pointer-events: none;
+
             `;
 
             wrapper.append(marcador);
@@ -1501,6 +1756,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             observador.observe(marcador);
         });
+
+
+        /* Atualização após mudanças de tamanho */
 
         if (
             "ResizeObserver" in window &&
@@ -1534,6 +1792,9 @@ document.addEventListener("DOMContentLoaded", () => {
             solicitarAtualizacao
         );
 
+
+        /* Preferência por movimento reduzido */
+
         reduzirMovimento.addEventListener("change", () => {
 
             if (!reduzirMovimento.matches) return;
@@ -1543,7 +1804,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.classList.add("ativo");
             });
 
-            Array.from(marcadores.keys()).forEach(remover);
+            Array.from(marcadores.keys()).forEach(
+                remover
+            );
 
             observador.disconnect();
         });
@@ -1566,7 +1829,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 perguntas.forEach(outra => {
 
-                    if (outra !== pergunta && outra.open) {
+                    if (
+                        outra !== pergunta &&
+                        outra.open
+                    ) {
 
                         outra.open = false;
                     }
@@ -1589,6 +1855,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             if (!link || link.closest(".menu-mobile")) {
+
                 return;
             }
 
@@ -1624,11 +1891,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const modulos = [
 
         iniciarMenu,
+
         iniciarDiferenciais,
+
         iniciarDepoimentos,
+
         iniciarRevelacoes,
+
         iniciarEspecialidades,
+
         iniciarFaq,
+
         iniciarLinks
 
     ];
@@ -1652,8 +1925,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Evita esconder conteúdo caso algum módulo falhe.
 
-    html.classList.toggle("js", sucesso);
+    /* Evita esconder conteúdo caso algum módulo falhe */
+
+    html.classList.toggle(
+        "js",
+        sucesso
+    );
 
 });

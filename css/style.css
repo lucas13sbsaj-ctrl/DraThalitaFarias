@@ -1879,7 +1879,7 @@ body.menu-aberto .whatsapp-float {
         width: 100%;
         max-width: none;
         height: auto;
-        min-height: 100svh;
+        min-height: min(100svh, 1100px);
         max-height: none;
         margin: 0;
         padding: 0;
@@ -1899,7 +1899,7 @@ body.menu-aberto .whatsapp-float {
         width: 100%;
         max-width: none;
         height: auto;
-        min-height: 100svh;
+        min-height: min(100svh, 1100px);
         padding: 0;
         gap: 0;
     }
@@ -2250,11 +2250,11 @@ body.menu-aberto .whatsapp-float {
 
     .hero-section {
         --altura-foto: clamp(370px, 51svh, 490px);
-        min-height: 100svh;
+        min-height: min(100svh, 1100px);
     }
 
     .hero-container {
-        min-height: 100svh;
+        min-height: min(100svh, 1100px);
     }
 
     .hero-portrait {
@@ -2913,7 +2913,7 @@ body.menu-aberto .whatsapp-float {
 @media (max-width: 1100px) {
     .hero-section {
         height: auto;
-        min-height: 100svh;
+        min-height: min(100svh, 1100px);
         max-height: none;
         padding: 0;
         margin: 0;
@@ -2926,7 +2926,7 @@ body.menu-aberto .whatsapp-float {
         justify-content: flex-start;
         align-items: center;
         height: auto;
-        min-height: 100svh;
+        min-height: min(100svh, 1100px);
         padding: 0;
         gap: 0;
     }
@@ -3127,4 +3127,334 @@ body.menu-aberto .whatsapp-float {
         margin-top: 8px;
         padding-block: 5px;
     }
+}
+
+/* ========================================================
+   HERO — LIMITES PARA TELAS GRANDES
+   Cole no FINAL do style.css (sobrescreve as regras antigas).
+   Para ajustar tudo, mexa só nestas 3 variáveis.
+======================================================== */
+
+:root {
+    --hero-max-w: 1440px;        /* mesma largura máxima do header */
+    --hero-max-h: 980px;         /* altura máxima da Hero no desktop */
+    --hero-foco: center top;     /* parte da foto que nunca pode ser cortada */
+}
+
+/* ---------- Desktop (acima de 1100px) ---------- */
+
+@media (min-width: 1101px) {
+
+    .hero-section {
+        width: min(calc(100% - 64px), var(--hero-max-w));
+        max-width: none;
+        height: clamp(620px, calc(100svh - 140px), var(--hero-max-h));
+        min-height: 620px;
+        max-height: var(--hero-max-h);
+        background-position: var(--hero-foco);
+    }
+
+    /* O conteúdo acompanha a Hero em vez de ficar preso a 1280px,
+       então texto e foto mantêm sempre a mesma relação. */
+    .hero-container {
+        max-width: none;
+        padding-inline: clamp(32px, 4.5vw, 72px);
+    }
+}
+
+/* ---------- Tablet e mobile (até 1100px) ---------- */
+
+@media (max-width: 1100px) {
+
+    .hero-section,
+    .hero-container {
+        min-height: min(100svh, 1000px);
+    }
+}
+
+/* Tablet: a foto não cresce sem limite em telas altas */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    .hero-portrait {
+        max-height: 700px;
+    }
+
+    .hero-features-container {
+        max-width: 780px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero-section,
+    .hero-container {
+        min-height: min(100svh, 920px);
+    }
+}
+
+/* ========================================
+   DEPOIMENTOS — COVERFLOW PREMIUM
+======================================== */
+
+.feedbacks-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.feedbacks-grid.coverflow-ready {
+    --distancia-card: clamp(90px, 16vw, 230px);
+
+    position: relative;
+
+    height: 460px;
+
+    perspective: 1400px;
+
+    overflow: visible;
+}
+
+.coverflow-ready .feedback-card {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(440px, 72%);
+    height: 370px;
+
+    padding: 32px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--cor-fundo);
+
+    z-index: var(--layer, 1);
+
+    opacity: .65;
+
+    filter: blur(2px) brightness(.92);
+
+    transform:
+        translate(-50%, -50%)
+        translateX(
+            calc(var(--offset, 0) * var(--distancia-card))
+        )
+        scale(.88);
+
+    box-shadow: none;
+
+    transition:
+        transform .75s var(--motion-suave),
+        opacity .65s ease,
+        filter .65s ease,
+        box-shadow .65s ease;
+
+    backface-visibility: hidden;
+
+    cursor: pointer;
+}
+
+
+/* Card principal */
+
+.coverflow-ready .feedback-card.is-active {
+    z-index: 20;
+
+    opacity: 1;
+
+    filter: none;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    box-shadow:
+        0 18px 40px -18px rgba(58, 43, 32, .22);
+
+    cursor: default;
+}
+
+
+/* Cards fora da composição */
+
+.coverflow-ready .feedback-card.is-distant {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   DEPOIMENTOS — TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .feedbacks-grid.coverflow-ready {
+        --distancia-card: clamp(100px, 19vw, 190px);
+
+        height: 430px;
+    }
+
+    .coverflow-ready .feedback-card {
+        width: min(400px, 70%);
+        height: 350px;
+    }
+
+}
+
+
+/* ========================================
+   DEPOIMENTOS — MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .feedbacks-grid.coverflow-ready {
+        --distancia-card: 23vw;
+
+        height: 390px;
+    }
+
+    .coverflow-ready .feedback-card {
+        width: 76%;
+        max-width: 340px;
+
+        height: 330px;
+
+        padding: 24px;
+
+        filter: blur(1.5px) brightness(.92);
+    }
+
+    .coverflow-ready .feedback-card.is-active {
+        filter: none;
+
+        box-shadow:
+            0 12px 24px -12px rgba(58, 43, 32, .2);
+    }
+
+}
+
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .coverflow-ready .feedback-card {
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   HERO — REFINAMENTO DO CONTEÚDO
+======================================== */
+
+/* Desktop */
+
+@media (min-width: 1101px) {
+
+    .hero-section {
+        padding-top: clamp(30px, 4svh, 45px);
+    }
+
+    .hero-container {
+        gap: 20px;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        width: 100%;
+        max-width: 290px;
+        gap: 10px;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .hero-description {
+        margin-bottom: 22px;
+    }
+}
+
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+
+    .hero-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 820px;
+        gap: 8px;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .hero-content {
+        padding-top: 0;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .hero-actions {
+        max-width: none;
+        gap: 7px;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .hero-features-container {
+        margin-top: 12px;
+    }
+}
+/* ========================================
+   HERO — COMPOSIÇÃO MOBILE FINAL
+======================================== */
+@media (max-width: 768px) {
+    .hero-portrait {
+        flex: 0 0 auto;
+        height: clamp(360px, 54svh, 480px);
+        min-height: 0;
+        max-height: none;
+    }
+    .hero-photo img {
+        object-fit: cover;
+        object-position: center 48%;
+    }
+    .hero-content {
+        flex: 0 0 auto;
+        margin-top: 0;
+        padding-block: 8px 12px;
+    }
+    .hero-badge { margin-bottom: 12px; }
+    .hero-title { margin-bottom: 16px; line-height: 1.12; }
+    .hero-description { margin-bottom: 20px; line-height: 1.65; }
+    .hero-actions { gap: 10px; }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary { min-height: 48px; }
+    .hero-features-container { margin-top: auto; padding-block: 12px; }
 }
