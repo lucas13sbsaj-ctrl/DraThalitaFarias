@@ -130,6 +130,16 @@ header.scrolled {
 }
 
 .logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
     flex-shrink: 0;
 }
 
@@ -164,26 +174,8 @@ header.scrolled {
     transition: color var(--transicao);
 }
 
-.menu-desktop a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -7px;
-    width: 100%;
-    height: 1px;
-    background: var(--cor-rosa);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform var(--transicao);
-}
-
 .menu-desktop a:hover {
     color: var(--cor-rosa);
-}
-
-.menu-desktop a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
 }
 
 .header-action {
@@ -364,19 +356,52 @@ header.scrolled {
     transition-delay: .4s;
 }
 
-body.menu-aberto header {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    color: var(--cor-fundo);
-    transition: none;
-}
+/* Cabeçalho e menu: transição contínua, sem troca instantânea de cor. */
+@media (max-width: 1100px) {
+    header {
+        color: var(--cor-primaria);
+        transition: background-color .32s ease-in-out,
+                    color .32s ease-in-out,
+                    border-color .32s ease-in-out,
+                    box-shadow .32s ease-in-out,
+                    top .35s ease;
+    }
 
-body.menu-aberto .menu-hamburguer {
-    color: var(--cor-fundo);
-    border-color: rgba(255, 255, 255, .2);
+    .logo-mark {
+        filter: brightness(1) invert(0);
+        transition: filter .32s ease-in-out;
+    }
+
+    .menu-hamburguer {
+        color: inherit;
+        transition: background-color .32s ease-in-out,
+                    border-color .32s ease-in-out;
+    }
+
+    /* O fundo do cabeçalho acompanha a cor da marca, enquanto o círculo cresce. */
+    body:has(.menu-mobile.active) header {
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo);
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    body:has(.menu-mobile.active) .logo-mark {
+        filter: brightness(0) invert(1);
+    }
+
+    body:has(.menu-mobile.active) .menu-hamburguer {
+        border-color: rgba(255, 255, 255, .2);
+    }
+
+    /* As barras voltam ao estado inicial junto com o recolhimento do círculo. */
+    .menu-hamburguer.ativo[aria-expanded="false"] span:first-child {
+        transform: translate(-50%, -5px);
+    }
+
+    .menu-hamburguer.ativo[aria-expanded="false"] span:last-child {
+        transform: translate(-50%, 4px);
+    }
 }
 
 /* ========================================
@@ -437,13 +462,8 @@ body.menu-aberto .menu-hamburguer {
 
 .hero-section {
     position: relative;
-    width: calc(100% - 40px);
     max-width: 1800px;
-    height: calc(100svh - 140px);
-    min-height: 650px;
-    max-height: 1050px;
     margin: 120px auto 0;
-    padding: 65px 0 25px;
     background: #e8d3c2 url("/fotos/fundoDra.png") center top / cover no-repeat;
     border-radius: var(--radius-xl);
     overflow: hidden;
@@ -463,11 +483,7 @@ body.menu-aberto .menu-hamburguer {
     flex-direction: column;
     justify-content: space-between;
     width: 100%;
-    max-width: var(--largura-container);
-    height: 100%;
     margin-inline: auto;
-    padding-inline: 35px;
-    gap: 35px;
 }
 
 .hero-portrait {
@@ -477,7 +493,6 @@ body.menu-aberto .menu-hamburguer {
 .hero-content {
     position: relative;
     width: 100%;
-    max-width: 680px;
     flex-shrink: 0;
 }
 
@@ -506,7 +521,6 @@ body.menu-aberto .menu-hamburguer {
     text-transform: uppercase;
     max-width: 680px;
     margin-bottom: 24px;
-    font-size: clamp(44px, 4.5vw, 70px);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -2px;
@@ -556,7 +570,6 @@ body.menu-aberto .menu-hamburguer {
 
 .hero-description {
     max-width: 490px;
-    margin-bottom: 30px;
     font-size: 16px;
     font-weight: 400;
     line-height: 1.75;
@@ -565,9 +578,7 @@ body.menu-aberto .menu-hamburguer {
 
 .hero-actions {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
 }
 
 /* ========================================
@@ -877,7 +888,6 @@ body.menu-aberto .menu-hamburguer {
 }
 
 .feedbacks-wrapper {
-    position: relative;
     width: 100%;
     overflow: hidden;
 }
@@ -947,37 +957,11 @@ body.menu-aberto .menu-hamburguer {
 }
 
 .feedbacks-grid.coverflow-ready {
-    position: relative;
     display: block;
     width: 100%;
-    height: 420px;
     padding: 0;
-    perspective: 1100px;
     overflow: visible;
     touch-action: pan-y;
-}
-
-.coverflow-ready .feedback-card {
-    position: absolute;
-    top: 25px;
-    left: 50%;
-    width: min(420px, 76%);
-    height: 340px;
-    z-index: var(--layer, 1);
-    opacity: var(--opacity, 1);
-    transform: translateX( calc(-50% + var(--offset, 0) * 280px) ) translateZ(var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1));
-    transition: transform .7s var(--motion-suave), opacity .5s ease;
-    backface-visibility: hidden;
-    cursor: pointer;
-}
-
-.coverflow-ready .feedback-card.is-active {
-    box-shadow: 0 15px 28px -15px rgba(58, 43, 32, .2);
-    cursor: default;
-}
-
-.coverflow-ready .feedback-card.is-distant {
-    pointer-events: none;
 }
 
 .carousel-dots {
@@ -1482,6 +1466,30 @@ body.menu-aberto .menu-hamburguer {
     max-width: 360px;
 }
 
+.footer-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.footer-logo-mark {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+    opacity: .92;
+}
+
+.footer-brand-text {
+    min-width: 0;
+}
+
+.footer-brand-lockup .footer-specialty {
+    margin-bottom: 0;
+}
+
 .footer-eyebrow {
     display: block;
     margin-bottom: 16px;
@@ -1769,7 +1777,6 @@ body.menu-aberto .whatsapp-float {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
     margin-bottom: 28px;
 }
 
@@ -1859,34 +1866,8 @@ body.menu-aberto .whatsapp-float {
 
 /* Setas de navegação */
 
-.unidade-seta {
-    display: grid;
-    place-items: center;
 
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
 
-    border: 1px solid var(--cor-borda);
-    border-radius: 50%;
-
-    background: transparent;
-    color: var(--cor-primaria);
-
-    transition:
-        background var(--transicao),
-        color var(--transicao),
-        transform var(--transicao);
-}
-
-.unidade-seta:hover {
-    background: var(--cor-primaria);
-    color: var(--cor-branco);
-}
-
-.unidade-seta:active {
-    transform: scale(.94);
-}
 
 /* Área de exibição das unidades */
 
@@ -2065,9 +2046,6 @@ body.menu-aberto .whatsapp-float {
 
 @media (max-width: 1100px) {
 
-    .unidades-navegacao {
-        gap: 12px;
-    }
 
     .unidade-tab {
         padding: 16px;
@@ -2079,7 +2057,6 @@ body.menu-aberto .whatsapp-float {
 @media (max-width: 768px) {
 
     .unidades-navegacao {
-        gap: 8px;
         margin-bottom: 20px;
     }
 
@@ -2108,9 +2085,6 @@ body.menu-aberto .whatsapp-float {
     }
 
     .unidade-tab > i,
-.unidade-seta {
-        display: none;
-    }
 
     .unidades-rodape {
         padding-block: 15px;
@@ -2168,7 +2142,7 @@ body.menu-aberto .whatsapp-float {
 
     .unidade-tab,
     .unidade-tab > i,
-    .unidade-seta,
+
     .unidade-indicador,
     .unidade-indicador::after {
         transition: none;
@@ -2183,6 +2157,7 @@ body.menu-aberto .whatsapp-float {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+    flex-direction: column;
     gap: 12px 28px;
     margin-top: 24px;
 }
@@ -2476,24 +2451,6 @@ body.menu-aberto .whatsapp-float {
         padding-block: 65px;
     }
 
-    .feedbacks-grid.coverflow-ready {
-        height: 340px;
-        perspective: 900px;
-    }
-
-    .coverflow-ready .feedback-card {
-        top: 10px;
-        width: 78%;
-        max-width: 380px;
-        height: 300px;
-        padding: 24px;
-        transform: translateX( calc(-50% + var(--offset, 0) * 200px) ) translateZ(var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1));
-    }
-
-    .coverflow-ready .feedback-card.is-active {
-        box-shadow: none;
-    }
-
     .feedback-text {
         font-size: 15px;
         line-height: 1.75;
@@ -2712,12 +2669,6 @@ body.menu-aberto .whatsapp-float {
 ======================================== */
 
 @media (max-width: 480px) {
-    .coverflow-ready .feedback-card {
-        width: 79%;
-        padding: 22px;
-        transform: translateX( calc(-50% + var(--offset, 0) * 175px) ) translateZ(var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1));
-    }
-
     .feedback-text {
         font-size: 14px;
     }
@@ -2800,9 +2751,6 @@ body.menu-aberto .whatsapp-float {
         background: rgba(248, 244, 238, .9);
     }
 
-    body.menu-aberto header {
-        background: transparent;
-    }
 }
 
 /* ========================================
@@ -2956,7 +2904,7 @@ body.menu-aberto .whatsapp-float {
 
 /* Cabeçalho inicial — Glassmorphism */
 
-body:not(.menu-aberto) header:not(.scrolled) {
+body:not(:has(.menu-mobile.active)) header:not(.scrolled) {
     background: rgba(248, 244, 238, .55);
     backdrop-filter: blur(20px) saturate(130%);
     -webkit-backdrop-filter: blur(20px) saturate(130%);
@@ -2968,11 +2916,6 @@ body:not(.menu-aberto) header:not(.scrolled) {
 header:not(.scrolled) .menu-hamburguer {
     background: transparent;
     color: inherit;
-}
-
-body.menu-aberto header,
-body.menu-aberto header .menu-hamburguer {
-    color: var(--cor-fundo);
 }
 
 .hero-section {
@@ -3358,5 +3301,180 @@ body.menu-aberto header .menu-hamburguer {
 @media (max-width: 1100px) {
     .hero-features-container, .hero-features-viewport, .hero-features-track {
         min-width: 0;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE — ESTADOS E FALLBACKS
+======================================== */
+
+/* Foco visível sobre fundos escuros, sem alterar o fluxo. */
+.menu-mobile a:focus-visible,
+.footer-section a:focus-visible {
+    outline-color: var(--cor-fundo);
+}
+
+body.menu-aberto .menu-hamburguer:focus-visible {
+    outline-color: currentColor;
+}
+
+#feedbacksGrid:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: -2px;
+}
+
+.menu-desktop a:focus-visible {
+    color: var(--cor-primaria);
+}
+
+/* Aumenta a área clicável dos pontos sem ampliar a marca visível. */
+.carousel-dot { position: relative; }
+.carousel-dot::before {
+    content: "";
+    position: absolute;
+    inset: -8px -3px;
+}
+
+/* Link de salto aparece apenas com foco pelo teclado. */
+.skip-link {
+    position: fixed;
+    top: 6px;
+    left: 12px;
+    z-index: 1100;
+    padding: 10px 16px;
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    border-radius: var(--radius-sm);
+    transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+
+/* Identidade visual — ajustes locais de encaixe da marca. */
+@media (min-width: 1101px) and (max-width: 1280px) {
+    .header-container { gap: 12px; padding-inline: 18px; }
+    .logo-link { gap: 6px; }
+    .logo-mark { width: 30px; height: 30px; }
+    .menu-desktop ul { gap: 12px; }
+}
+@media (max-width: 768px) {
+    .logo-mark { width: 30px; height: 30px; }
+    .logo-link { gap: 6px; }
+}
+@media (max-width: 375px) {
+    .logo-mark { width: 26px; height: 26px; }
+    .header-container { gap: 8px; }
+}
+@media (max-width: 768px) {
+    .footer-brand-lockup { gap: 10px; }
+    .footer-logo-mark { width: 40px; height: 40px; }
+}
+
+
+/* Depoimentos — arraste com mouse, sem alterar o coverflow. */
+@media (hover: hover) and (pointer: fine) {
+    #feedbacksGrid.coverflow-ready,
+    #feedbacksGrid.coverflow-ready .feedback-card {
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    #feedbacksGrid.coverflow-ready:active,
+    #feedbacksGrid.coverflow-ready:active .feedback-card {
+        cursor: grabbing;
+    }
+
+    #feedbacksGrid.coverflow-ready .feedback-card a,
+    #feedbacksGrid.coverflow-ready .feedback-card button {
+        cursor: pointer;
+    }
+}
+
+/* ========================================
+   DEPOIMENTOS REAIS — TEXTO E ORIGEM
+======================================== */
+
+/* Altura uniforme: acomoda os relatos maiores sem cortar o texto. */
+.feedbacks-grid.coverflow-ready {
+    height: 520px;
+}
+
+.coverflow-ready .feedback-card {
+    height: 430px;
+}
+
+.feedback-text {
+    overflow-wrap: break-word;
+}
+
+.feedback-excerpt {
+    font-size: 10px;
+    color: var(--cor-descricao);
+}
+
+.feedback-google {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--cor-rosa);
+    transition: color var(--transicao);
+}
+
+.feedback-google .fa-google {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.feedback-google .fa-arrow-up-right-from-square {
+    font-size: 9px;
+    flex-shrink: 0;
+}
+
+.feedback-google:hover {
+    color: var(--cor-primaria-hover);
+}
+
+.feedback-google:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Apenas o card principal oferece um link interativo. */
+.coverflow-ready .feedback-card:not(.is-active) .feedback-google {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+    .feedbacks-grid.coverflow-ready { height: 530px; }
+    .coverflow-ready .feedback-card { height: 450px; }
+}
+
+/* Mobile: cards compactos, sem alterar a composição do desktop. */
+@media (max-width: 768px) {
+    .feedbacks-grid.coverflow-ready { height: 400px; }
+    .coverflow-ready .feedback-card {
+        height: 350px;
+        padding: 20px;
+    }
+    .coverflow-ready .stars { margin-bottom: 12px; }
+    .coverflow-ready .feedback-text {
+        margin-bottom: 14px;
+        line-height: 1.6;
+    }
+    .coverflow-ready .patient-info { padding-top: 12px; }
+    .coverflow-ready .feedback-google { margin-top: 7px; }
+}
+
+@media (max-width: 360px) {
+    .feedbacks-grid.coverflow-ready { height: 425px; }
+    .coverflow-ready .feedback-card {
+        height: 375px;
+        padding: 16px;
     }
 }

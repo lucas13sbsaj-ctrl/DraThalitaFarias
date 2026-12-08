@@ -1,151 +1,201 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
+    <!-- Configurações básicas -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dra. Thalita Farias | Endocrinologia e Metabologia</title>
+    <!-- SEO principal -->
+    <title>Dra. Thalita Farias | Endocrinologista em Santo Antônio de Jesus, BA</title>
 
-    <meta name="description" content="Endocrinologista em Santo Antônio de Jesus, BA. Dra. Thalita Farias, CRM-BA 31327, RQE 23216. Consultas presenciais no Instituto ISARE e Hospital INCAR e atendimento online.">
+    <meta name="description" content="Endocrinologista em Santo Antônio de Jesus, BA. Dra. Thalita Farias (CRM-BA 31327, RQE 23216): obesidade, diabetes e tireoide. Consultas presenciais e online.">
 
     <meta name="theme-color" content="#f8f4ee">
+    <meta name="robots" content="index, follow">
 
+    <!-- Endereço oficial do site -->
+    <link rel="canonical" href="https://drathalitafariasbeta.vercel.app/">
+
+    <!-- Identidade visual -->
+    <link rel="icon" type="image/png" href="/fotos/favicon-dra.png">
+
+    <!-- Otimização do carregamento das fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="icon" type="image/png" href="/fotos/favicon.png">
+    <!-- Carregamento prioritário da fotografia principal -->
+    <link rel="preload" as="image" href="/fotos/fundoDra.png" media="(min-width: 1101px)" fetchpriority="high">
 
+    <!-- Arquivos do projeto -->
     <link rel="stylesheet" href="/css/style.css">
-
     <script src="/javascript/script.js" defer></script>
 
+    <!-- ========================================
+         OPEN GRAPH — WHATSAPP E FACEBOOK
+    ========================================= -->
+
     <meta property="og:type" content="website">
+
     <meta property="og:locale" content="pt_BR">
+
+    <meta property="og:site_name" content="Dra. Thalita Farias">
+
     <meta property="og:title" content="Dra. Thalita Farias | Endocrinologia e Metabologia">
-    <meta property="og:description" content="Endocrinologista em Santo Antônio de Jesus, BA. Dra. Thalita Farias, CRM-BA 31327, RQE 23216. Consultas presenciais no Instituto ISARE e Hospital INCAR e atendimento online.">
-    <meta name="twitter:card" content="summary">
+
+    <meta property="og:description" content="Cuidado especializado para sua saúde hormonal e metabólica. Consultas presenciais em Santo Antônio de Jesus e atendimento online.">
+
+    <meta property="og:url" content="https://drathalitafariasbeta.vercel.app/">
+
+    <meta property="og:image" content="https://drathalitafariasbeta.vercel.app/fotos/og-image.png">
+
+    <meta property="og:image:secure_url" content="https://drathalitafariasbeta.vercel.app/fotos/og-image.png">
+
+    <meta property="og:image:type" content="image/png">
+
+    <meta property="og:image:alt" content="Dra. Thalita Farias — Endocrinologia e Metabologia. Consultas presenciais e online.">
+
+    <!-- ========================================
+         TWITTER / X — COMPARTILHAMENTO
+    ========================================= -->
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Dra. Thalita Farias | Endocrinologia e Metabologia">
+
+    <meta name="twitter:description" content="Cuidado especializado para sua saúde hormonal e metabólica. Consultas presenciais em Santo Antônio de Jesus e atendimento online.">
+
+    <meta name="twitter:image" content="https://drathalitafariasbeta.vercel.app/fotos/og-image.png">
+
+    <meta name="twitter:image:alt" content="Dra. Thalita Farias — Endocrinologia e Metabologia.">
+
+    <!-- ========================================
+         DADOS ESTRUTURADOS — SEO LOCAL
+    ========================================= -->
+
     <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Physician",
-            "@id": "#medica",
-            "name": "Dra. Thalita Farias",
-            "medicalSpecialty": "https://schema.org/Endocrine",
-            "description": "Endocrinologista em Santo Antônio de Jesus, BA. Dra. Thalita Farias, CRM-BA 31327, RQE 23216. Consultas presenciais no Instituto ISARE e Hospital INCAR e atendimento online.",
-            "identifier": [
-                {
-                    "@type": "PropertyValue",
-                    "propertyID": "CRM-BA",
-                    "value": "31327"
-                },
-                {
-                    "@type": "PropertyValue",
-                    "propertyID": "RQE",
-                    "value": "23216"
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Physician",
+                "@id": "https://drathalitafariasbeta.vercel.app/#medica",
+                "name": "Dra. Thalita Farias",
+                "medicalSpecialty": "https://schema.org/Endocrine",
+                "description": "Endocrinologista em Santo Antônio de Jesus, BA. Atendimento especializado em obesidade, diabetes e doenças da tireoide. Consultas presenciais e online.",
+                "identifier": [
+                    {
+                        "@type": "PropertyValue",
+                        "propertyID": "CRM-BA",
+                        "value": "31327"
+                    },
+                    {
+                        "@type": "PropertyValue",
+                        "propertyID": "RQE",
+                        "value": "23216"
+                    }
+                ],
+                "location": [
+                    {
+                        "@id": "https://drathalitafariasbeta.vercel.app/#isare"
+                    },
+                    {
+                        "@id": "https://drathalitafariasbeta.vercel.app/#incar"
+                    }
+                ],
+                "url": "https://drathalitafariasbeta.vercel.app/",
+                "image": "https://drathalitafariasbeta.vercel.app/fotos/FotoDra.jpeg",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Santo Antônio de Jesus",
+                    "addressRegion": "BA",
+                    "addressCountry": "BR"
                 }
-            ],
-            "availableService": {
-                "@type": "MedicalTherapy",
-                "name": "Acompanhamento endocrinológico"
             },
-            "location": [
-                {
-                    "@id": "#isare"
-                },
-                {
-                    "@id": "#incar"
+            {
+                "@type": "MedicalClinic",
+                "@id": "https://drathalitafariasbeta.vercel.app/#isare",
+                "name": "Instituto ISARE",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Santo Antônio de Jesus",
+                    "addressRegion": "BA",
+                    "addressCountry": "BR"
                 }
-            ]
-        },
-        {
-            "@type": "MedicalClinic",
-            "@id": "#isare",
-            "name": "Instituto ISARE",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Santo Antônio de Jesus",
-                "addressRegion": "BA",
-                "addressCountry": "BR"
+            },
+            {
+                "@type": "Hospital",
+                "@id": "https://drathalitafariasbeta.vercel.app/#incar",
+                "name": "Hospital INCAR",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Av. Barros e Almeida, 409 — São Cristóvão",
+                    "addressLocality": "Santo Antônio de Jesus",
+                    "addressRegion": "BA",
+                    "postalCode": "44571-013",
+                    "addressCountry": "BR"
+                }
             }
-        },
-        {
-            "@type": "Hospital",
-            "@id": "#incar",
-            "name": "Hospital INCAR",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Av. Barros e Almeida, 409 — São Cristóvão",
-                "addressLocality": "Santo Antônio de Jesus",
-                "addressRegion": "BA",
-                "postalCode": "44571-013",
-                "addressCountry": "BR"
-            }
-        }
-    ]
-}
+        ]
+    }
     </script>
 
+    <!-- Compatibilidade com JavaScript desativado -->
+    <noscript>
+        <style>
+            .unidade-painel[hidden] {
+                display: block !important;
+            }
+
+            .unidades-navegacao,
+            .unidades-rodape,
+            .menu-hamburguer {
+                display: none !important;
+            }
+
+            .unidade-painel + .unidade-painel {
+                margin-top: 24px;
+            }
+        </style>
+    </noscript>
+
 </head>
-
 <body>
-
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
     <!-- Cabeçalho -->
-
     <header>
-
         <div class="header-container">
-
             <a href="#inicio" class="logo-link">
-
+                <img class="logo-mark" src="/fotos/logo.png" alt="" width="36" height="36" decoding="async">
                 <div class="logo-txt">
-
                     <span class="logo-title">
                         DRA. THALITA FARIAS
                     </span>
-
                     <span class="logo-subtitle">
                         ENDOCRINOLOGISTA · CRM-BA 31327
                     </span>
-
                 </div>
-
             </a>
-
             <nav class="menu-desktop" aria-label="Navegação principal">
-
                 <ul>
-
                     <li><a href="#inicio">Início</a></li>
                     <li><a href="#sobre">Sobre</a></li>
                     <li><a href="#feedbacks">Depoimentos</a></li>
                     <li><a href="#especialidades">Especialidades</a></li>
                     <li><a href="#duvidas">Dúvidas</a></li>
                     <li><a href="#localizacao">Localização</a></li>
-
                 </ul>
-
             </nav>
-
             <div class="header-action">
-
                 <a href="#localizacao" class="btn-agendar">
-
                     Vamos cuidar da sua saúde?
-
                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-
                 </a>
-
             </div>
-
             <button
                 type="button"
                 class="menu-hamburguer"
@@ -154,19 +204,12 @@
                 aria-expanded="false"
                 aria-label="Abrir menu"
             >
-
                 <span></span>
                 <span></span>
-
             </button>
-
         </div>
-
     </header>
-
-
     <!-- Menu mobile circular -->
-
     <nav
         class="menu-mobile"
         id="menuMobile"
@@ -174,15 +217,11 @@
         aria-hidden="true"
         inert
     >
-
         <div class="menu-mobile-content">
-
             <p class="menu-mobile-label">
                 Dra. Thalita Farias · Endocrinologia
             </p>
-
             <ul>
-
                 <li>
                     <a href="#inicio">
                         <span>01</span>
@@ -190,7 +229,6 @@
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </li>
-
                 <li>
                     <a href="#sobre">
                         <span>02</span>
@@ -198,23 +236,20 @@
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </li>
-
-                <li>
-                    <a href="#especialidades">
-                        <span>03</span>
-                        Especialidades
-                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                </li>
-
                 <li>
                     <a href="#feedbacks">
-                        <span>04</span>
+                        <span>03</span>
                         Depoimentos
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </li>
-
+                <li>
+                    <a href="#especialidades">
+                        <span>04</span>
+                        Especialidades
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </li>
                 <li>
                     <a href="#duvidas">
                         <span>05</span>
@@ -222,7 +257,6 @@
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </li>
-
                 <li>
                     <a href="#localizacao">
                         <span>06</span>
@@ -230,47 +264,30 @@
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </li>
-
             </ul>
-
             <a href="#localizacao" class="btn-primary">
-
                 Agendar consulta
-
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-
             </a>
-
         </div>
-
     </nav>
-
-
-    <main id="conteudo-principal">
+    <main id="conteudo-principal" tabindex="-1">
     <!-- Hero -->
-
-    <section class="hero-section" id="inicio">
-
+    <section class="hero-section" id="inicio" aria-labelledby="titulo-inicio">
         <div class="hero-container">
-
             <!-- Fotografia responsiva -->
-
             <div class="hero-portrait">
-
                 <picture class="hero-photo">
-
                     <!-- Mobile -->
                     <source
                         media="(max-width: 768px)"
                         srcset="/fotos/FundoDra3.png"
                     >
-
                     <!-- Tablet -->
                     <source
                         media="(max-width: 1100px)"
                         srcset="/fotos/FundoDra2.png"
                     >
-
                     <!-- Desktop -->
                     <img
                         src="/fotos/fundoDra.png"
@@ -278,171 +295,92 @@
                         fetchpriority="high"
                         decoding="async"
                     >
-
                 </picture>
-
             </div>
-
-
             <!-- Conteúdo principal -->
-
             <div class="hero-content">
-
                 <div class="hero-badge">
-
                     <span>ENDOCRINOLOGIA E METABOLOGIA</span>
-
                 </div>
-
-                <h1 class="hero-title">
-
+                <h1 id="titulo-inicio" class="hero-title">
                     Cuidado especializado para sua saúde
-
                     <span class="highlight">
                         hormonal e metabólica
                     </span>
-
                 </h1>
-
                 <p class="hero-description">
-
                     Um cuidado individualizado que une ciência,
                     escuta atenta e acolhimento para cuidar da
                     sua saúde em cada etapa da vida.
-
                 </p>
-
                 <div class="hero-actions">
-
                     <a href="#localizacao" class="btn-primary">
-
                         <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
-
                         Agendar Consulta
-
                     </a>
-
                     <a href="#sobre" class="btn-secondary">
-
                         Conhecer a Médica
-
                         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-
                     </a>
-
                 </div>
-
             </div>
-
-
             <!-- Diferenciais -->
-
             <div
                 class="hero-features-container"
-                id="heroFeatures"
+                id="heroFeatures" role="region"
                 aria-label="Diferenciais do atendimento"
             >
-
                 <div class="features-heading">
-
                     <span class="features-heading-line"></span>
-
                     <span>Nossa essência no cuidado</span>
-
                 </div>
-
                 <div class="hero-features-viewport">
-
                     <div class="hero-features-track" id="heroFeaturesTrack">
-
                         <article class="feature-item is-active">
-
                             <span class="feature-number">01</span>
-
                             <div class="feature-icon">
-
                                 <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
-
                             </div>
-
                             <div class="feature-content">
-
                                 <h2>Escuta atenta</h2>
-
                                 <p>Atendimento humanizado</p>
-
                             </div>
-
                         </article>
-
                         <article class="feature-item">
-
                             <span class="feature-number">02</span>
-
                             <div class="feature-icon">
-
                                 <i class="fa-solid fa-microscope" aria-hidden="true"></i>
-
                             </div>
-
                             <div class="feature-content">
-
                                 <h2>Ciência e precisão</h2>
-
                                 <p>Avaliação individualizada</p>
-
                             </div>
-
                         </article>
-
                         <article class="feature-item">
-
                             <span class="feature-number">03</span>
-
                             <div class="feature-icon">
-
                                 <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
-
                             </div>
-
                             <div class="feature-content">
-
                                 <h2>Cuidado contínuo</h2>
-
                                 <p>Tratamento personalizado</p>
-
                             </div>
-
                         </article>
-
                         <article class="feature-item">
-
                             <span class="feature-number">04</span>
-
                             <div class="feature-icon">
-
                                 <i class="fa-solid fa-spa" aria-hidden="true"></i>
-
                             </div>
-
                             <div class="feature-content">
-
                                 <h2>Saúde integral</h2>
-
                                 <p>Cuidado em todas as fases da vida</p>
-
                             </div>
-
                         </article>
-
                     </div>
-
                 </div>
-
                 <div class="features-controls">
 
                     <div class="features-indicators" id="featuresIndicators">
-
                         <button
                             type="button"
                             class="feature-indicator is-active"
@@ -450,638 +388,389 @@
                             aria-label="Escuta atenta"
                             aria-current="true"
                         ></button>
-
                         <button
                             type="button"
                             class="feature-indicator"
                             data-index="1"
                             aria-label="Ciência e precisão"
                         ></button>
-
                         <button
                             type="button"
                             class="feature-indicator"
                             data-index="2"
                             aria-label="Cuidado contínuo"
                         ></button>
-
                         <button
                             type="button"
                             class="feature-indicator"
                             data-index="3"
                             aria-label="Saúde integral"
                         ></button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </section>
-
-
     <!-- Sobre a médica -->
-
-    <section class="about-section" id="sobre">
-
+    <section class="about-section" id="sobre" aria-labelledby="titulo-sobre">
         <div class="about-container">
-
             <div class="about-image-wrapper">
-
                 <div class="about-image-frame">
-
                     <img
                         src="/fotos/FotoDra.jpeg"
                         alt="Dra. Thalita Farias"
                         loading="lazy"
                      decoding="async">
-
                 </div>
-
                 <div class="about-floating-card">
-
                     <div class="about-card-icon">
-
                         <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-
                     </div>
-
                     <div class="about-card-content">
-
                         <span class="about-card-label">
                             Formação especializada
                         </span>
-
                         <strong>
                             Endocrinologia e Metabologia
                         </strong>
-
                         <span class="about-card-university">
                             Universidade Federal da Bahia · UFBA
                         </span>
-
                     </div>
-
                 </div>
-
             </div>
-
             <div class="about-content">
-
                 <div class="section-badge">
-
                     <span class="tag-clinica">
                         Conheça a especialista
                     </span>
-
                 </div>
-
-                <h2 class="about-name">
+                <h2 id="titulo-sobre" class="about-name">
                     Dra. Thalita Farias
                 </h2>
-
                 <span class="about-crm">
                     ENDOCRINOLOGISTA · CRM-BA 31327 · RQE 23216
                 </span>
-
                 <div class="about-text">
-
     <p>
-
         Médica formada pela Universidade Estadual do Sudoeste
         da Bahia (UESB), a <strong>Dra. Thalita Farias</strong>
         possui residência médica em Clínica Médica e em
         <strong>Endocrinologia e Metabologia</strong>,
         ambas realizadas no Hospital das Clínicas da Universidade
         Federal da Bahia (UFBA).
-
     </p>
-
     <p>
-
         Complementou sua formação com o curso de
         <strong>Ultrassonografia de Tireoide</strong>
         pela Escola Caliper, ampliando seus conhecimentos
         e habilidades na avaliação das doenças tireoidianas.
-
     </p>
-
     <p>
-
         Sua atuação é fundamentada na
         <strong>medicina baseada em evidências científicas</strong>,
         com foco no diagnóstico, tratamento e acompanhamento
         das doenças endocrinológicas, especialmente
         <strong>obesidade, diabetes e doenças da tireoide</strong>.
-
     </p>
-
     <p>
-
         Realiza atendimentos como
         <strong>endocrinologista em Santo Antônio de Jesus (BA)</strong>,
         no Instituto ISARE e no Hospital INCAR,
         com consultas presenciais e online.
-
     </p>
-
 </div>
-
 <ul class="about-highlights">
-
     <li>
-
         <i class="fa-solid fa-check" aria-hidden="true"></i>
-
         Formação especializada em Endocrinologia e Metabologia
-
     </li>
-
     <li>
-
         <i class="fa-solid fa-check" aria-hidden="true"></i>
-
         Condutas fundamentadas em evidências científicas
-
     </li>
-
     <li>
-
         <i class="fa-solid fa-check" aria-hidden="true"></i>
-
         Atendimento presencial e online
-
     </li>
-
 </ul>
-
                 <div class="about-action">
-
                     <a href="#localizacao" class="btn-primary">
-
                         <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
-
                         Agendar Consulta
-
                     </a>
-
                 </div>
-
             </div>
-
         </div>
-
     </section>
-
-
     <!-- Depoimentos -->
-
-    <section class="feedbacks-section" id="feedbacks">
-
+    <section class="feedbacks-section" id="feedbacks" aria-labelledby="titulo-feedbacks">
         <div class="feedbacks-container">
-
             <div class="container-topo">
-
                 <span class="tag-clinica">
                     Depoimentos
                 </span>
-
-                <h2 class="feedbacks-topo">
-
+                <h2 id="titulo-feedbacks" class="feedbacks-topo">
                     Experiências de quem confia em nosso cuidado
-
                 </h2>
-
                 <p>
-
-                    Conteúdo demonstrativo. Os depoimentos serão
-                    atualizados após validação.
-
+                    Avaliações compartilhadas por pacientes no Google.
                 </p>
-
             </div>
-
             <div class="feedbacks-wrapper">
-
                 <div
                     class="feedbacks-grid"
                     id="feedbacksGrid"
                     tabindex="0"
                     aria-label="Carrossel de depoimentos"
                 >
-
                     <article class="feedback-card">
-
-                        <div class="stars">★★★★★</div>
-
-                        <p class="feedback-text">
-
-                            "A consulta é humanizada, sem pressa,
-                            onde ela realmente ouve todas as nossas
-                            queixas. Me senti acolhida do início ao fim."
-
-                        </p>
-
+                        <div class="stars" role="img" aria-label="Cinco estrelas">★★★★★</div>
+                        <p class="feedback-text">“Estou recém operada de tireoide sendo acompanhada pela Dra. Thalita. Uma profissional excelente e usada por Deus, muito iluminada. Me deu coragem e foi muito humana em todo o processo! Merece todo sucesso e é sempre minha escolha! 🙏⭐️❤️”</p>
                         <div class="patient-info">
-
-                            <strong>Depoimento ilustrativo 01</strong>
-
+                            <strong>Elizete dos Santos</strong>
+                            <a class="feedback-google" href="https://www.google.com/search?q=dra+thalia+farias#lrd=0x73e2bc645d83037:0xea9492da77c6e0e2,1,,,," target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Ver avaliações da Dra. Thalita Farias no Google (abre em nova aba)">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Ver avaliações no Google</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
                         </div>
-
                     </article>
-
                     <article class="feedback-card">
-
-                        <div class="stars">★★★★★</div>
-
-                        <p class="feedback-text">
-
-                            "Excelente atendimento! O consultório
-                            é impecável, super aconchegante e a Dra.
-                            demonstra um conhecimento técnico impressionante."
-
-                        </p>
-
+                        <div class="stars" role="img" aria-label="Cinco estrelas">★★★★★</div>
+                        <p class="feedback-text">“Excelenteeee profissional. Falo em relação a técnica e todos os demais pontos que um bom profissional precisa ter. Ela é humana, atenciosa e pensa no paciente como um todo! Indico muito.”</p>
                         <div class="patient-info">
-
-                            <strong>Depoimento ilustrativo 02</strong>
-
+                            <strong>Grasiele Morgana</strong>
+                            <a class="feedback-google" href="https://www.google.com/search?q=dra+thalia+farias#lrd=0x73e2bc645d83037:0xea9492da77c6e0e2,1,,,," target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Ver avaliações da Dra. Thalita Farias no Google (abre em nova aba)">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Ver avaliações no Google</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
                         </div>
-
                     </article>
-
                     <article class="feedback-card">
-
-                        <div class="stars">★★★★★</div>
-
-                        <p class="feedback-text">
-
-                            "Nunca tinha passado por uma consulta
-                            médica tão detalhada e cuidadosa.
-                            Ela explica tudo com muita clareza e paciência."
-
-                        </p>
-
+                        <div class="stars" role="img" aria-label="Cinco estrelas">★★★★★</div>
+                        <p class="feedback-text">“Ela tem um Atendimento humanizado e muita competência. Uma médica realmente maravilhosa! Todos que recomendei ela a adoraram.”</p>
                         <div class="patient-info">
-
-                            <strong>Depoimento ilustrativo 03</strong>
-
+                            <strong>Evandro Magalhães</strong> <span class="feedback-excerpt">(trecho)</span>
+                            <a class="feedback-google" href="https://www.google.com/search?q=dra+thalia+farias#lrd=0x73e2bc645d83037:0xea9492da77c6e0e2,1,,,," target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Ver avaliações da Dra. Thalita Farias no Google (abre em nova aba)">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Ver avaliações no Google</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
                         </div>
-
                     </article>
-
                     <article class="feedback-card">
-
-                        <div class="stars">★★★★★</div>
-
-                        <p class="feedback-text">
-
-                            "O acompanhamento de perto faz toda
-                            a diferença. Sou muito grata pelo cuidado."
-
-                        </p>
-
+                        <div class="stars" role="img" aria-label="Cinco estrelas">★★★★★</div>
+                        <p class="feedback-text">“Dra Thalita tem sido um ponto de apoio para cuidar da minha saúde. Sempre muito humana, com uma linguagem de fácil entendimento, apresenta um cuidado que vai além da doença. Fica aqui minha indicação, confio de olhos fechados!”</p>
                         <div class="patient-info">
-
-                            <strong>Depoimento ilustrativo 04</strong>
-
+                            <strong>Marianna Fróes</strong>
+                            <a class="feedback-google" href="https://www.google.com/search?q=dra+thalia+farias#lrd=0x73e2bc645d83037:0xea9492da77c6e0e2,1,,,," target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Ver avaliações da Dra. Thalita Farias no Google (abre em nova aba)">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Ver avaliações no Google</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
                         </div>
-
                     </article>
-
                     <article class="feedback-card">
-
-                        <div class="stars">★★★★★</div>
-
-                        <p class="feedback-text">
-
-                            "Profissional pontual, atenciosa e competente.
-                            Toda a equipe é muito prestativa."
-
-                        </p>
-
+                        <div class="stars" role="img" aria-label="Cinco estrelas">★★★★★</div>
+                        <p class="feedback-text">“Cuidadosa e dedicada, muito preocupada com seus pacientes.”</p>
                         <div class="patient-info">
-
-                            <strong>Depoimento ilustrativo 05</strong>
-
+                            <strong>Jorge Bomfim</strong>
+                            <a class="feedback-google" href="https://www.google.com/search?q=dra+thalia+farias#lrd=0x73e2bc645d83037:0xea9492da77c6e0e2,1,,,," target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Ver avaliações da Dra. Thalita Farias no Google (abre em nova aba)">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Ver avaliações no Google</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
                         </div>
-
                     </article>
-
+                    <article class="feedback-card">
+                        <div class="stars" role="img" aria-label="Cinco estrelas">★★★★★</div>
+                        <p class="feedback-text">“Dra. Thalita é uma profissional ímpar. Me dá broncas, bota juízo em minha cabeça, alinha meus tratamentos com calma, me trata de igual pra igual, e o mais importante de tudo: me dá aulas de metabologia e bioquímica nas consultas! Tem como não amar?”</p>
+                        <div class="patient-info">
+                            <strong>Wendell Kawan</strong>
+                            <a class="feedback-google" href="https://www.google.com/search?q=dra+thalia+farias#lrd=0x73e2bc645d83037:0xea9492da77c6e0e2,1,,,," target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Ver avaliações da Dra. Thalita Farias no Google (abre em nova aba)">
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
+                                <span>Ver avaliações no Google</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
-
             </div>
-
             <div class="carousel-dots" id="carouselDots"></div>
-
             <p class="feedback-hint">
-
                 Deslize para explorar
-
                 <span id="feedbackCounter" aria-live="polite"></span>
-
             </p>
-
         </div>
-
     </section>
-
-
     <!-- Especialidades -->
-
-    <section class="secao-faixas" id="especialidades">
-
+    <section class="secao-faixas" id="especialidades" aria-labelledby="titulo-especialidades">
         <div class="container-topo">
-
             <span class="tag-clinica">
                 Endocrinologia e Metabologia
             </span>
-
-            <h2>Áreas de atuação</h2>
-
+            <h2 id="titulo-especialidades">Áreas de atuação</h2>
             <p>
-
                 Cuidado especializado para diferentes condições
                 hormonais e metabólicas, respeitando as necessidades
                 de cada paciente.
-
             </p>
-
         </div>
-
         <div class="wrapper-faixas">
-
             <article class="faixa-bloco entra-direita" id="obesidade">
-
                 <div class="faixa-conteudo">
-
                     <div class="faixa-texto">
-
                         <span class="faixa-indice">01 / 05</span>
-
                         <h3>Obesidade e Emagrecimento</h3>
-
                         <p>
-
                             Avaliação individualizada dos fatores
                             hormonais, metabólicos e comportamentais
                             relacionados ao peso, com acompanhamento
                             médico orientado à saúde.
-
                         </p>
-
-                        <a href="#localizacao" class="faixa-botao">
-
-                            Agendar consulta
-
+                        <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acompanhamento%20m%C3%A9dico%20para%20obesidade%20e%20emagrecimento.%20Poderia%20me%20orientar%3F" class="faixa-botao" target="_blank" rel="noopener noreferrer">
+                            Saiba mais
                             <span>→</span>
-
                         </a>
-
                     </div>
-
                     <div class="faixa-imagem">
-
                         <img
-                            src="/fotos/especialidades/mulher.jpg"
+                            src="/fotos/especialidades/obesidade.png"
                             alt="Saúde e controle de peso"
                             loading="lazy"
                          decoding="async">
-
                     </div>
-
                 </div>
-
             </article>
-
-
             <article class="faixa-bloco invertida entra-esquerda" id="tireoide">
-
                 <div class="faixa-conteudo">
-
                     <div class="faixa-texto">
-
                         <span class="faixa-indice">02 / 05</span>
-
                         <h3>Distúrbios da Tireoide</h3>
-
                         <p>
-
                             Investigação e acompanhamento de alterações
                             da tireoide, incluindo hipotireoidismo,
                             hipertireoidismo e nódulos tireoidianos.
-
                         </p>
-
-                        <a href="#localizacao" class="faixa-botao">
-
-                            Agendar consulta
-
+                        <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acompanhamento%20m%C3%A9dico%20de%20dist%C3%BArbios%20da%20tireoide.%20Poderia%20me%20orientar%3F" class="faixa-botao" target="_blank" rel="noopener noreferrer">
+                            Saiba mais
                             <span>→</span>
-
                         </a>
-
                     </div>
-
                     <div class="faixa-imagem">
-
                         <img
                             src="/fotos/especialidades/tireoide.png"
                             alt="Saúde da tireoide"
                             loading="lazy"
                          decoding="async">
-
-                    </div>
-
+                        </div>
                 </div>
-
             </article>
-
-
             <article class="faixa-bloco entra-direita" id="diabetes">
-
                 <div class="faixa-conteudo">
-
                     <div class="faixa-texto">
-
                         <span class="faixa-indice">03 / 05</span>
-
                         <h3>Diabetes e Resistência Insulínica</h3>
-
                         <p>
-
                             Diagnóstico, orientação e acompanhamento
                             das alterações da glicemia, com estratégias
                             individualizadas para o controle metabólico.
-
                         </p>
-
-                        <a href="#localizacao" class="faixa-botao">
-
-                            Agendar consulta
-
+                        <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acompanhamento%20m%C3%A9dico%20para%20diabetes%20e%20resist%C3%AAncia%20insul%C3%ADnica.%20Poderia%20me%20orientar%3F" class="faixa-botao" target="_blank" rel="noopener noreferrer">
+                            Saiba mais
                             <span>→</span>
-
                         </a>
-
                     </div>
-
                     <div class="faixa-imagem">
-
                         <img
-                            src="/fotos/especialidades/diabetes.webp"
+                            src="/fotos/especialidades/diabetes.png"
                             alt="Acompanhamento do diabetes"
                             loading="lazy"
                          decoding="async">
-
-                    </div>
-
+                        </div>
                 </div>
-
             </article>
-
-
             <article class="faixa-bloco invertida entra-esquerda" id="cardiometabolica">
-
                 <div class="faixa-conteudo">
-
                     <div class="faixa-texto">
-
                         <span class="faixa-indice">04 / 05</span>
-
                         <h3>Colesterol e Saúde Cardiometabólica</h3>
-
                         <p>
-
                             Avaliação das alterações do colesterol
                             e dos fatores de risco metabólicos,
                             buscando contribuir para a prevenção
                             de complicações cardiovasculares.
-
                         </p>
-
-                        <a href="#localizacao" class="faixa-botao">
-
-                            Agendar consulta
-
+                        <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acompanhamento%20m%C3%A9dico%20do%20colesterol%20e%20da%20sa%C3%BAde%20cardiometab%C3%B3lica.%20Poderia%20me%20orientar%3F" class="faixa-botao" target="_blank" rel="noopener noreferrer">
+                            Saiba mais
                             <span>→</span>
-
                         </a>
-
                     </div>
-
                     <div class="faixa-imagem">
-
                         <img
-                            src="/fotos/especialidades/cardio.jpg"
+                            src="/fotos/especialidades/cardio.png"
                             alt="Saúde cardiometabólica"
                             loading="lazy"
                          decoding="async">
-
-                    </div>
-
+                        </div>
                 </div>
-
             </article>
-
-
             <article class="faixa-bloco entra-direita" id="saude-hormonal">
-
                 <div class="faixa-conteudo">
-
                     <div class="faixa-texto">
-
                         <span class="faixa-indice">05 / 05</span>
-
                         <h3>Saúde Hormonal e Metabolismo</h3>
-
                         <p>
-
                             Investigação de alterações hormonais
                             e metabólicas, considerando a história
                             clínica, os sintomas e as particularidades
                             de cada paciente.
-
                         </p>
-
-                        <a href="#localizacao" class="faixa-botao">
-
-                            Agendar consulta
-
+                        <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acompanhamento%20m%C3%A9dico%20da%20sa%C3%BAde%20hormonal%20e%20do%20metabolismo.%20Poderia%20me%20orientar%3F" class="faixa-botao" target="_blank" rel="noopener noreferrer">
+                            Saiba mais
                             <span>→</span>
-
                         </a>
-
                     </div>
-
                     <div class="faixa-imagem">
-
                         <img
-                            src="/fotos/especialidades/saude-hormonal.jpg"
+                            src="/fotos/especialidades/saude-hormonal.png"
                             alt="Saúde hormonal e metabolismo"
                             loading="lazy"
                          decoding="async">
-
-                    </div>
-
+                        </div>
                 </div>
-
             </article>
-
         </div>
-
     </section>
-
-
     <!-- Dúvidas frequentes -->
-
-    <section class="faq-section" id="duvidas">
-
+    <section class="faq-section" id="duvidas" aria-labelledby="titulo-duvidas">
         <div class="container-topo">
-
             <span class="tag-clinica">
                 Informação e cuidado
             </span>
-
-            <h2>Dúvidas frequentes</h2>
-
+            <h2 id="titulo-duvidas">Dúvidas frequentes</h2>
             <p>
-
                 Esclareça algumas das principais dúvidas
                 sobre o atendimento endocrinológico.
-
             </p>
-
         </div>
-
         <div class="faq-container">
-
             <!-- Lista de dúvidas frequentes -->
-
             <div class="faq-list scroll-reveal">
-
                 <!-- Pergunta 01 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">01</span>
-
                         <span class="faq-question">
                             Quais sinais indicam que devo procurar um endocrinologista?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             Alterações inexplicáveis de peso, cansaço excessivo,
                             queda de cabelo, irregularidades menstruais, sede
@@ -1090,31 +779,20 @@
                             A avaliação endocrinológica ajuda a investigar
                             essas alterações e orientar o tratamento adequado.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 02 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">02</span>
-
                         <span class="faq-question">
                             Como funciona a primeira consulta com a Dra. Thalita?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             A primeira consulta é dedicada a compreender sua
                             história clínica, seus sintomas, hábitos de vida
@@ -1123,31 +801,20 @@
                             personalizado, respeitando suas particularidades
                             e objetivos de saúde.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 03 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">03</span>
-
                         <span class="faq-question">
                             Dificuldade para emagrecer pode estar relacionada aos hormônios?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             Sim. Alterações hormonais e metabólicas podem
                             influenciar o controle do peso. Entretanto, a
@@ -1157,32 +824,21 @@
                             identificar esses fatores e definir estratégias
                             individualizadas de tratamento.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 04 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">04</span>
-
                         <span class="faq-question">
                             Sinto cansaço constante e falta de disposição.
                             Como o endocrinologista pode me ajudar?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             O cansaço persistente e a falta de disposição
                             podem estar relacionados a alterações da tireoide,
@@ -1192,31 +848,20 @@
                             necessário, orientar o tratamento ou encaminhamento
                             adequado.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 05 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">05</span>
-
                         <span class="faq-question">
                             Preciso realizar exames antes da primeira consulta?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             Não necessariamente. Caso já possua exames recentes,
                             é recomendado levá-los à consulta. Após a avaliação
@@ -1224,31 +869,20 @@
                             de acordo com suas necessidades, evitando
                             investigações desnecessárias.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 06 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">06</span>
-
                         <span class="faq-question">
                             Como funciona o acompanhamento endocrinológico após a consulta?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             O acompanhamento é individualizado e pode incluir
                             consultas periódicas, avaliação de exames,
@@ -1257,31 +891,20 @@
                             contínuo, seguro e direcionado às necessidades
                             de cada paciente.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 07 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">07</span>
-
                         <span class="faq-question">
                             Qual a importância da bioimpedância durante o tratamento da obesidade?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             A bioimpedância auxilia na avaliação da composição
                             corporal, fornecendo estimativas da massa muscular,
@@ -1290,31 +913,20 @@
                             acompanhar a evolução do tratamento para além
                             dos números apresentados na balança.
                         </p>
-
                     </div>
-
                 </details>
-
-
                 <!-- Pergunta 08 -->
                 <details class="faq-item" name="faq">
-
                     <summary>
-
                         <span class="faq-number">08</span>
-
                         <span class="faq-question">
                             Toda mulher precisa fazer reposição hormonal na menopausa?
                         </span>
-
                         <span class="faq-toggle">
                             <i class="fa-solid fa-plus" aria-hidden="true"></i>
                         </span>
-
                     </summary>
-
                     <div class="faq-answer">
-
                         <p>
                             Não. A indicação da terapia hormonal deve ser
                             individualizada, considerando os sintomas, a idade,
@@ -1323,273 +935,152 @@
                             é fundamental para determinar se essa abordagem
                             é adequada e segura para cada mulher.
                         </p>
-
                     </div>
-
                 </details>
-
             </div>
-
             <div class="faq-contact-card scroll-reveal">
-
                 <div class="faq-contact-icon">
-
                     <i class="fa-regular fa-comments" aria-hidden="true"></i>
-
                 </div>
-
                 <div class="faq-contact-content">
-
                     <h3>Ainda tem alguma dúvida?</h3>
-
                     <p>
-
                         Nossa equipe está disponível para orientar você.
-
                     </p>
-
-                    <a href="#contato">
-
+                    <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20esclarecer%20algumas%20d%C3%BAvidas%20sobre%20o%20atendimento%20endocrinol%C3%B3gico.%20Poderia%20me%20orientar%3F" target="_blank" rel="noopener noreferrer">
                         Entre em contato
-
                         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-
                     </a>
-
                 </div>
-
             </div>
-
         </div>
-
     </section>
-
-
     <!-- Localização -->
-
    <!-- Locais de atendimento -->
-
-<section class="localizacao-section" id="localizacao">
-
+<section class="localizacao-section" id="localizacao" aria-labelledby="titulo-localizacao">
     <div class="localizacao-container">
-
         <!-- Cabeçalho da seção -->
-
         <div class="container-topo localizacao-topo scroll-reveal">
-
             <span class="tag-clinica">
                 Onde estamos
             </span>
-
-            <h2>Espaços preparados para receber você</h2>
-
+            <h2 id="titulo-localizacao">Espaços preparados para receber você</h2>
             <p>
                 Conheça nossas unidades de atendimento e encontre
                 o local mais conveniente para cuidar da sua saúde.
             </p>
-
             <div class="localizacao-modalidades">
-
                 <span>
                     <i class="fa-solid fa-building" aria-hidden="true"></i>
                     Atendimento presencial
                 </span>
-
                 <span>
                     <i class="fa-solid fa-video" aria-hidden="true"></i>
                     Atendimento online
                 </span>
-
             </div>
-
         </div>
-
-
         <!-- Seletor de unidades -->
-
         <div class="unidades-navegacao scroll-reveal">
-
-            <button
-                type="button"
-                class="unidade-seta unidade-anterior"
-                aria-label="Unidade anterior"
-            >
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-            </button>
-
-            <div class="unidades-seletor">
-
+            <div class="unidades-seletor" role="group" aria-label="Escolher unidade de atendimento">
                 <button
                     type="button"
                     class="unidade-tab is-active"
                     data-unidade="0"
                     aria-pressed="true"
                  aria-controls="painel-isare">
-
                     <span class="unidade-tab-numero">01</span>
-
                     <span class="unidade-tab-texto">
                         <strong>Instituto ISARE</strong>
                         <small>Santo Antônio de Jesus</small>
                     </span>
-
                     <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i>
-
                 </button>
-
                 <button
                     type="button"
                     class="unidade-tab"
                     data-unidade="1"
                     aria-pressed="false"
                  aria-controls="painel-incar">
-
                     <span class="unidade-tab-numero">02</span>
-
                     <span class="unidade-tab-texto">
                         <strong>Hospital INCAR</strong>
                         <small>Santo Antônio de Jesus</small>
                     </span>
-
                     <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i>
-
                 </button>
-
             </div>
-
-            <button
-                type="button"
-                class="unidade-seta unidade-proxima"
-                aria-label="Próxima unidade"
-            >
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-            </button>
-
         </div>
-
-
         <!-- Conteúdo das unidades -->
-
-        <div class="unidades-viewport">
-
-
+        <div class="unidades-viewport" id="unidadesViewport">
             <!-- UNIDADE 01 — ISARE -->
-
-            <article class="unidade-painel is-active" id="painel-isare">
-
+            <article class="unidade-painel is-active" id="painel-isare" aria-labelledby="titulo-isare">
                 <div class="localizacao-galeria">
-
                     <div class="localizacao-foto localizacao-foto-principal">
-
                         <img
                             src="/fotos/recepcao.png"
                             alt="Recepção do Instituto ISARE"
                             loading="lazy"
                          decoding="async">
-
                         <div class="localizacao-foto-legenda">
-
                             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-
                             Instituto ISARE
-
                         </div>
-
                     </div>
-
                     <div class="localizacao-foto">
-
                         <img
                             src="/fotos/recepcao2.png"
                             alt="Consultório da Dra. Thalita Farias"
                             loading="lazy"
                          decoding="async">
-
                     </div>
-
                     <div class="localizacao-foto">
-
                         <img
                             src="/fotos/recepca3.png"
                             alt="Detalhes do ambiente de atendimento"
                             loading="lazy"
                          decoding="async">
-
                     </div>
-
                 </div>
-
-
                 <div class="localizacao-inferior">
-
                     <div class="localizacao-info">
-
                         <div class="localizacao-info-icon">
-
                             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-
                         </div>
-
                         <span class="localizacao-eyebrow">
                             Unidade 01
                         </span>
-
-                        <h3>Instituto ISARE</h3>
-
+                        <h3 id="titulo-isare">Instituto ISARE</h3>
                         <p class="localizacao-cidade">
                             Santo Antônio de Jesus — Bahia
                         </p>
-
                         <div class="localizacao-linha"></div>
-
                         <div class="localizacao-detalhe">
-
                             <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-
                             <div>
-
                                 <strong>Atendimento especializado</strong>
-
                                 <span>Endocrinologia e Metabologia</span>
-
                             </div>
-
                         </div>
-
                         <div class="localizacao-detalhe">
-
                             <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-
                             <div>
-
                                 <strong>Encontre-nos facilmente</strong>
-
                                 <span>Consulte a localização no mapa.</span>
-
                             </div>
-
                         </div>
-
                         <a
                             href="https://www.google.com/maps/search/?api=1&query=ISARE%2C%20Santo%20Ant%C3%B4nio%20de%20Jesus%2C%20BA"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="localizacao-botao"
                         >
-
                             Como chegar
-
                             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-
                         </a>
-
                     </div>
-
-
                     <!-- Mapa do ISARE -->
-
                     <div class="localizacao-mapa">
-
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.094871646418!2d-39.270236124034774!3d-12.965780759693795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x73e2bd944ef8fdf%3A0x7284f5b92e84eb58!2sISARE!5e0!3m2!1spt-BR!2sbr!4v1794510126510!5m2!1spt-BR!2sbr"
                             title="Localização do Instituto ISARE"
@@ -1597,163 +1088,92 @@
                             allowfullscreen
                             referrerpolicy="strict-origin-when-cross-origin"
                         ></iframe>
-
                         <div class="localizacao-mapa-selo">
-
                             <i class="fa-solid fa-location-arrow" aria-hidden="true"></i>
-
                             Encontre nosso espaço
-
                         </div>
-
                     </div>
-
                 </div>
-
             </article>
-
-
             <!-- UNIDADE 02 — HOSPITAL INCAR -->
-
-            <article class="unidade-painel" id="painel-incar" hidden>
-
+            <article class="unidade-painel" id="painel-incar" aria-labelledby="titulo-incar" hidden>
                 <!-- Galeria de fotografias -->
-
                 <div class="localizacao-galeria">
-
                     <!-- Foto principal -->
-
                     <div class="localizacao-foto localizacao-foto-principal">
-
                         <img
                             src="/fotos/incar-recepcao.jpg"
                             alt="Hospital INCAR em Santo Antônio de Jesus"
                             loading="lazy"
                          decoding="async">
-
                         <div class="localizacao-foto-legenda">
-
                             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-
                             Hospital INCAR
-
                         </div>
-
                     </div>
-
-
                     <!-- Segunda foto -->
-
                     <div class="localizacao-foto">
-
                         <img
                             src="/fotos/incar-consultorio.jpg"
                             alt="Consultório de atendimento no Hospital INCAR"
                             loading="lazy"
                          decoding="async">
-
                     </div>
-
-
                     <!-- Terceira foto -->
-
                     <div class="localizacao-foto">
-
                         <img
                             src="/fotos/incar-ambiente.jpg"
                             alt="Ambiente interno do Hospital INCAR"
                             loading="lazy"
                          decoding="async">
-
                     </div>
-
                 </div>
-
-
                 <!-- Informações e localização -->
-
                 <div class="localizacao-inferior">
-
                     <div class="localizacao-info">
-
                         <div class="localizacao-info-icon">
-
                             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-
                         </div>
-
                         <span class="localizacao-eyebrow">
                             Unidade 02
                         </span>
-
-                        <h3>Hospital INCAR</h3>
-
+                        <h3 id="titulo-incar">Hospital INCAR</h3>
                         <p class="localizacao-cidade">
                             Santo Antônio de Jesus — Bahia
                         </p>
-
                         <div class="localizacao-linha"></div>
-
-
                         <!-- Especialidade -->
-
                         <div class="localizacao-detalhe">
-
                             <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-
                             <div>
-
                                 <strong>Atendimento especializado</strong>
-
                                 <span>Endocrinologia e Metabologia</span>
-
                             </div>
-
                         </div>
-
-
                         <!-- Endereço -->
-
                         <div class="localizacao-detalhe">
-
                             <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-
                             <div>
-
                                 <strong>Endereço</strong>
-
                                 <span>
                                     Av. Barros e Almeida, 409 — São Cristóvão,
                                     Santo Antônio de Jesus — BA, 44571-013
                                 </span>
-
                             </div>
-
                         </div>
-
-
                         <!-- Botão de localização -->
-
                         <a
                             href="https://www.google.com/maps/dir/?api=1&amp;destination=Hospital+INCAR,+Av.+Barros+e+Almeida,+409,+Santo+Ant%C3%B4nio+de+Jesus,+BA"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="localizacao-botao"
                         >
-
                             Como chegar
-
                             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-
                         </a>
-
                     </div>
-
-
                     <!-- Google Maps — Hospital INCAR -->
-
                     <div class="localizacao-mapa">
-
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.094871646418!2d-39.34789141366917!3d-12.820299862522237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x73e2a6aaa56701d%3A0xbecaa979b7e9d92c!2sHospital%20Incar!5e0!3m2!1spt-BR!2sbr!4v1796671460525!5m2!1spt-BR!2sbr"
                             title="Localização do Hospital INCAR"
@@ -1761,34 +1181,20 @@
                             allowfullscreen
                             referrerpolicy="strict-origin-when-cross-origin"
                         ></iframe>
-
                         <div class="localizacao-mapa-selo">
-
                             <i class="fa-solid fa-location-arrow" aria-hidden="true"></i>
-
                             Encontre nosso espaço
-
                         </div>
-
                     </div>
-
                 </div>
-
             </article>
-
         </div>
-
-
         <!-- Indicadores de navegação -->
-
         <div class="unidades-rodape">
-
-            <span class="unidades-contador">
+            <span class="unidades-contador" aria-live="polite" aria-atomic="true">
                 <strong id="unidadeAtual">01</strong> / 02
             </span>
-
             <div class="unidades-indicadores">
-
                 <button
                     type="button"
                     class="unidade-indicador is-active"
@@ -1796,7 +1202,6 @@
                     aria-label="Selecionar Instituto ISARE"
                     aria-pressed="true"
                 ></button>
-
                 <button
                     type="button"
                     class="unidade-indicador"
@@ -1804,235 +1209,141 @@
                     aria-label="Selecionar Hospital INCAR"
                     aria-pressed="false"
                 ></button>
-
             </div>
-
             <span class="unidades-instrucao">
-
                 <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
-
                 Explore nossas unidades
-
             </span>
-
         </div>
-
-
         <!-- Agendamento -->
-
         <div class="localizacao-agendamento scroll-reveal">
-
             <p>Estamos prontos para receber você.</p>
-
-            <a href="#contato" class="localizacao-btn-agendar">
-
+            <a href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Poderia%20me%20informar%20os%20locais%20de%20atendimento%20e%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" class="localizacao-btn-agendar" target="_blank" rel="noopener noreferrer">
                 <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-
                 Agendar minha consulta
-
                 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-
             </a>
-
         </div>
-
     </div>
-
 </section>
-
-
     </main>
-
     <!-- Rodapé -->
-
     <footer class="footer-section" id="footer">
-
         <div class="footer-container">
-
             <div class="footer-brand">
-
                 <span class="footer-eyebrow">
-
                     Ciência, saúde e acolhimento
-
                 </span>
-
-                <h2>Dra. Thalita Farias<span>.</span></h2>
-
-                <p class="footer-specialty">
-
-                    Endocrinologia e Metabologia
-
-                </p>
-
+                <div class="footer-brand-lockup">
+                    <img class="footer-logo-mark" src="/fotos/logo.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+                    <div class="footer-brand-text">
+                        <h2>Dra. Thalita Farias<span>.</span></h2>
+                        <p class="footer-specialty">Endocrinologia e Metabologia</p>
+                    </div>
+                </div>
                 <p class="footer-description">
-
                     Cuidado individualizado, conhecimento científico
                     e atenção à saúde em cada etapa da vida.
-
                 </p>
-
                 <div class="footer-social">
-
+                    <!-- PUBLICAÇÃO: substituir o link genérico pelo perfil real do Instagram. -->
                     <a
                         href="https://instagram.com"
+                        data-pendente="confirmar-perfil-instagram"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Instagram"
                     >
-
                         <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-
                     </a>
-
                     <a
-                        href="https://wa.me/557391777622"
+                        href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20atendimento.%20Poderia%20me%20orientar%3F"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="WhatsApp"
                     >
-
                         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-
                     </a>
-
                 </div>
-
             </div>
-
             <nav class="footer-column" aria-label="Navegação do rodapé">
-
                 <h3>Navegação</h3>
-
                 <a href="#inicio">Início</a>
                 <a href="#sobre">Sobre a médica</a>
                 <a href="#feedbacks">Depoimentos</a>
                 <a href="#especialidades">Especialidades</a>
                 <a href="#duvidas">Dúvidas frequentes</a>
                 <a href="#localizacao">Localização</a>
-
             </nav>
-
             <div class="footer-column">
-
                 <h3>Áreas de atuação</h3>
-
                 <a href="#obesidade">Obesidade e emagrecimento</a>
                 <a href="#tireoide">Distúrbios da tireoide</a>
                 <a href="#diabetes">Diabetes</a>
                 <a href="#cardiometabolica">Saúde cardiometabólica</a>
                 <a href="#saude-hormonal">Saúde hormonal</a>
-
             </div>
-
             <div class="footer-column footer-contact" id="contato">
-
                 <h3>Entre em contato</h3>
-
                 <p>
-
                     <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-
                     <span>
-
                         Santo Antônio de Jesus — BA
-
                         <br>
-
                         <small>Instituto ISARE e Hospital INCAR</small>
-
                     </span>
-
                 </p>
-
                 <p>
-
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-
                     <a
-                        href="https://wa.me/557391777622"
+                        href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20falar%20com%20a%20equipe%20para%20saber%20mais%20sobre%20as%20consultas.%20Poderia%20me%20orientar%3F"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-
                         Fale com nossa equipe
-
                     </a>
-
                 </p>
-
                 <a
                     class="footer-cta"
-                    href="https://wa.me/557391777622?text=Olá%2C%20gostaria%20de%20agendar%20uma%20consulta."
+                    href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Poderia%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-
                     Agendar consulta
-
                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-
                 </a>
-
             </div>
-
         </div>
-
         <div class="footer-legal">
-
             <div class="footer-legal-inner">
-
                 <p>
-
                     Este site possui caráter informativo e não
                     substitui uma avaliação médica individualizada.
-
                 </p>
-
                 <p class="footer-registration">
-
                     CRM/BA: 31327 <span>|</span> RQE: 23216
-
                 </p>
-
             </div>
-
         </div>
-
         <div class="footer-bottom">
-
             <p>
-
                 © 2026 Dra. Thalita Farias.
                 Todos os direitos reservados.
-
             </p>
-
             <p>
-
                 Desenvolvido por <span>Lucas Ferreira</span>
-
             </p>
-
         </div>
-
     </footer>
-
-
     <!-- WhatsApp flutuante -->
-
     <a
-        href="https://wa.me/557391777622?text=Olá%2C%20gostaria%20de%20agendar%20uma%20consulta."
+        href="https://wa.me/557391777622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Dra.%20Thalita%20Farias%20e%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20as%20consultas%20e%20agendamentos.%20Poderia%20me%20orientar%3F"
         class="whatsapp-float"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Entrar em contato pelo WhatsApp"
     >
-
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-
     </a>
-
 </body>
-
 </html>
