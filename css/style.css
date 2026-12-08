@@ -103,7 +103,7 @@ header {
     transform: translateX(-50%);
     width: calc(100% - 64px);
     max-width: 1440px;
-    height: 55px;
+    height: 75px;
     z-index: 1000;
     background: rgba(248, 244, 238, .24);
     backdrop-filter: blur(20px) saturate(130%);
@@ -2361,7 +2361,7 @@ body.menu-aberto .whatsapp-float {
     header {
         top: 10px;
         width: calc(100% - 22px);
-        height: 55px;
+        height: 65px;
         border-radius: 11px;
         background: rgba(248, 244, 238, .3);
     }
