@@ -462,7 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 !visivel
             ) return;
 
-            timer = setTimeout(() => mover(1), 5000);
+            timer = setTimeout(() => mover(1), 1500);
         }
 
         function aplicarPosicao(instantaneo = false) {
