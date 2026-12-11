@@ -468,7 +468,7 @@ header.scrolled {
     position: relative;
     max-width: 1800px;
     margin: 120px auto 0;
-    background: #e8d3c2 url("/fotos/fundoDra.png") center top / cover no-repeat;
+    background: #e8d3c2 url("/fotos/fundoDra.jpg") center top / cover no-repeat;
     border-radius: var(--radius-xl);
     overflow: hidden;
 }
@@ -873,138 +873,6 @@ header.scrolled {
 .about-highlights i {
     margin-top: 3px;
     color: var(--cor-rosa);
-}
-
-/* ========================================
-   DEPOIMENTOS — COVERFLOW 3D
-======================================== */
-
-.feedbacks-section {
-    padding-block: 100px;
-    background: var(--cor-linho);
-    overflow: hidden;
-}
-
-.feedbacks-container {
-    width: 100%;
-    max-width: 1400px;
-    margin-inline: auto;
-}
-
-.feedbacks-wrapper {
-    width: 100%;
-    overflow: hidden;
-}
-
-.feedbacks-grid {
-    display: flex;
-    gap: 20px;
-    padding: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-}
-
-.feedbacks-grid::-webkit-scrollbar {
-    display: none;
-}
-
-.feedback-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 340px;
-    min-height: 300px;
-    padding: 30px;
-    background: var(--cor-fundo);
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--radius-lg);
-    scroll-snap-align: center;
-}
-
-.feedback-card::before {
-    content: "“";
-    position: absolute;
-    top: 12px;
-    right: 24px;
-    font-family: Georgia, serif;
-    font-size: 100px;
-    line-height: 1;
-    color: rgba(88, 69, 56, .07);
-}
-
-.stars {
-    margin-bottom: 24px;
-    color: #a68c4d;
-    font-size: 20px;
-    letter-spacing: 4px;
-}
-
-.feedback-text {
-    position: relative;
-    margin-bottom: 25px;
-    font-size: 17px;
-    line-height: 1.85;
-    color: var(--cor-texto);
-}
-
-.patient-info {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid var(--cor-borda);
-}
-
-.patient-info strong {
-    font-size: 13px;
-    font-weight: 500;
-    color: #857463;
-}
-
-.feedbacks-grid.coverflow-ready {
-    display: block;
-    width: 100%;
-    padding: 0;
-    overflow: visible;
-    touch-action: pan-y;
-}
-
-.carousel-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 20px;
-}
-
-.carousel-dot {
-    width: 7px;
-    height: 7px;
-    border: 0;
-    border-radius: 10px;
-    background: rgba(88, 69, 56, .2);
-    transition: width var(--transicao), background var(--transicao);
-}
-
-.carousel-dot.active {
-    width: 25px;
-    background: var(--cor-primaria);
-}
-
-.feedback-hint {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-top: 18px;
-    font-size: 12px;
-    letter-spacing: .5px;
-    color: #857463;
-}
-
-#feedbackCounter {
-    padding-left: 15px;
-    border-left: 1px solid var(--cor-borda);
-    color: var(--cor-texto);
 }
 
 /* ========================================
@@ -2466,29 +2334,6 @@ body.menu-aberto .whatsapp-float {
 
     /* Depoimentos */
 
-    .feedbacks-section {
-        padding-block: 65px;
-    }
-
-    .feedback-text {
-        font-size: 15px;
-        line-height: 1.75;
-    }
-
-    .stars {
-        margin-bottom: 18px;
-        font-size: 17px;
-    }
-
-    .patient-info {
-        padding-top: 15px;
-    }
-
-    .feedbacks-seta {
-        width: 43px;
-        height: 43px;
-    }
-
     /* Especialidades */
 
     .secao-faixas {
@@ -2688,13 +2533,6 @@ body.menu-aberto .whatsapp-float {
 ======================================== */
 
 @media (max-width: 480px) {
-    .feedback-text {
-        font-size: 14px;
-    }
-
-    .patient-info strong {
-        font-size: 12px;
-    }
 
     .about-name {
         font-size: 34px;
@@ -2802,116 +2640,19 @@ body.menu-aberto .whatsapp-float {
     }
 }
 
-/* ========================================
-   DEPOIMENTOS — COVERFLOW PREMIUM
-======================================== */
-
-.feedbacks-wrapper {
-    position: relative;
-    overflow: hidden;
-}
-
-.feedbacks-grid.coverflow-ready {
-    --distancia-card: clamp(90px, 16vw, 230px);
-    position: relative;
-    height: 460px;
-    perspective: 1400px;
-    overflow: visible;
-}
-
-.coverflow-ready .feedback-card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(440px, 72%);
-    height: 370px;
-    padding: 32px;
-    border-radius: var(--radius-lg);
-    background: var(--cor-fundo);
-    z-index: var(--layer, 1);
-    opacity: .65;
-    filter: blur(2px) brightness(.92);
-    transform: translate(-50%, -50%)
-        translateX(
-            calc(var(--offset, 0) * var(--distancia-card))
-        )
-        scale(.88);
-    box-shadow: none;
-    transition: transform .75s var(--motion-suave),
-        opacity .65s ease,
-        filter .65s ease,
-        box-shadow .65s ease;
-    backface-visibility: hidden;
-    cursor: pointer;
-}
-
 /* Card principal */
 
-.coverflow-ready .feedback-card.is-active {
-    z-index: 20;
-    opacity: 1;
-    filter: none;
-    transform: translate(-50%, -50%)
-        scale(1);
-    box-shadow: 0 18px 40px -18px rgba(58, 43, 32, .22);
-    cursor: default;
-}
-
 /* Cards fora da composição */
-
-.coverflow-ready .feedback-card.is-distant {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
 
 /* ========================================
    DEPOIMENTOS — TABLET
 ======================================== */
 
-@media (max-width: 1100px) {
-    .feedbacks-grid.coverflow-ready {
-        --distancia-card: clamp(100px, 19vw, 190px);
-        height: 430px;
-    }
-
-    .coverflow-ready .feedback-card {
-        width: min(400px, 70%);
-        height: 350px;
-    }
-}
-
 /* ========================================
    DEPOIMENTOS — MOBILE
 ======================================== */
 
-@media (max-width: 768px) {
-    .feedbacks-grid.coverflow-ready {
-        --distancia-card: 23vw;
-        height: 390px;
-    }
-
-    .coverflow-ready .feedback-card {
-        width: 76%;
-        max-width: 340px;
-        height: 330px;
-        padding: 24px;
-        filter: blur(1.5px) brightness(.92);
-    }
-
-    .coverflow-ready .feedback-card.is-active {
-        filter: none;
-        box-shadow: 0 12px 24px -12px rgba(58, 43, 32, .2);
-    }
-}
-
 /* Acessibilidade */
-
-@media (prefers-reduced-motion: reduce) {
-    .coverflow-ready .feedback-card {
-        transition: none;
-    }
-}
 
 /* HERO — composição responsiva única */
 
@@ -3337,21 +3078,8 @@ body.menu-aberto .menu-hamburguer:focus-visible {
     outline-color: currentColor;
 }
 
-#feedbacksGrid:focus-visible {
-    outline: 2px solid var(--cor-primaria);
-    outline-offset: -2px;
-}
-
 .menu-desktop a:focus-visible {
     color: var(--cor-primaria);
-}
-
-/* Aumenta a área clicável dos pontos sem ampliar a marca visível. */
-.carousel-dot { position: relative; }
-.carousel-dot::before {
-    content: "";
-    position: absolute;
-    inset: -8px -3px;
 }
 
 /* Link de salto aparece apenas com foco pelo teclado. */
@@ -3386,116 +3114,6 @@ body.menu-aberto .menu-hamburguer:focus-visible {
 @media (max-width: 768px) {
     .footer-brand-lockup { gap: 10px; }
     .footer-logo-mark { width: 40px; height: 40px; }
-}
-
-
-/* Depoimentos — arraste com mouse, sem alterar o coverflow. */
-@media (hover: hover) and (pointer: fine) {
-    #feedbacksGrid.coverflow-ready,
-    #feedbacksGrid.coverflow-ready .feedback-card {
-        cursor: grab;
-        user-select: none;
-        -webkit-user-select: none;
-    }
-
-    #feedbacksGrid.coverflow-ready:active,
-    #feedbacksGrid.coverflow-ready:active .feedback-card {
-        cursor: grabbing;
-    }
-
-    #feedbacksGrid.coverflow-ready .feedback-card a,
-    #feedbacksGrid.coverflow-ready .feedback-card button {
-        cursor: pointer;
-    }
-}
-
-/* ========================================
-   DEPOIMENTOS REAIS — TEXTO E ORIGEM
-======================================== */
-
-/* Altura uniforme: acomoda os relatos maiores sem cortar o texto. */
-.feedbacks-grid.coverflow-ready {
-    height: 520px;
-}
-
-.coverflow-ready .feedback-card {
-    height: 430px;
-}
-
-.feedback-text {
-    overflow-wrap: break-word;
-}
-
-.feedback-excerpt {
-    font-size: 10px;
-    color: var(--cor-descricao);
-}
-
-.feedback-google {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    width: fit-content;
-    max-width: 100%;
-    margin-top: 10px;
-    font-size: 11px;
-    line-height: 1.4;
-    color: var(--cor-rosa);
-    transition: color var(--transicao);
-}
-
-.feedback-google .fa-google {
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.feedback-google .fa-arrow-up-right-from-square {
-    font-size: 9px;
-    flex-shrink: 0;
-}
-
-.feedback-google:hover {
-    color: var(--cor-primaria-hover);
-}
-
-.feedback-google:hover span {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-/* Apenas o card principal oferece um link interativo. */
-.coverflow-ready .feedback-card:not(.is-active) .feedback-google {
-    visibility: hidden;
-    pointer-events: none;
-}
-
-@media (max-width: 1100px) {
-    .feedbacks-grid.coverflow-ready { height: 530px; }
-    .coverflow-ready .feedback-card { height: 450px; }
-}
-
-/* Mobile: cards compactos, sem alterar a composição do desktop. */
-@media (max-width: 768px) {
-    .feedbacks-grid.coverflow-ready { height: 400px; }
-    .coverflow-ready .feedback-card {
-        height: 350px;
-        padding: 20px;
-    }
-    .coverflow-ready .stars { margin-bottom: 12px; }
-    .coverflow-ready .feedback-text {
-        margin-bottom: 14px;
-        line-height: 1.6;
-    }
-    .coverflow-ready .patient-info { padding-top: 12px; }
-    .coverflow-ready .feedback-google { margin-top: 7px; }
-}
-
-@media (max-width: 360px) {
-    .feedbacks-grid.coverflow-ready { height: 425px; }
-    .coverflow-ready .feedback-card {
-        height: 375px;
-        padding: 16px;
-    }
 }
 
 /* ========================================
@@ -3575,7 +3193,6 @@ body.menu-aberto .menu-hamburguer:focus-visible {
     pointer-events: none;
     user-select: none;
 }
-.avaliacao-estrelas { color: #a68c4d; font-size: 17px; letter-spacing: 3px; }
 .avaliacao-relato blockquote { display: flow-root; font-size: 16px; line-height: 1.65; color: var(--cor-texto); overflow-wrap: anywhere; }
 .avaliacao-origem { display: flex; align-items: center; gap: 7px; color: var(--cor-descricao); font-size: 11px; }
 .avaliacao-origem .avaliacoes-google-logo { width: 14px; height: 14px; }
@@ -3617,10 +3234,6 @@ body.menu-aberto .menu-hamburguer:focus-visible {
 .avaliacoes-nota-numero { font-size: clamp(42px, 5vw, 64px); font-weight: 550; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
 .avaliacoes-nota-numero small { font-size: 18px; font-weight: 400; letter-spacing: 0; color: #e2cfc0; }
 .avaliacoes-nota-estrelas { display: flex; gap: 3px; font-size: 28px; line-height: 1.2; color: #d4b478; letter-spacing: 3px; }
-.avaliacoes-estrela-parcial { display: inline-block; letter-spacing: 0; color: #d4b478; }
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-    .avaliacoes-estrela-parcial { background: linear-gradient(90deg, #d4b478 90%, #89796c 90%); background-clip: text; -webkit-background-clip: text; color: transparent; }
-}
 .avaliacoes-relatos { display: block; min-width: 0; }
 .avaliacoes-viewport { min-width: 0; }
 .avaliacoes-track { display: grid; gap: 14px; }
@@ -3701,4 +3314,24 @@ html::-webkit-scrollbar-thumb:hover { background: var(--cor-rosa); }
 .footer-developer:hover {
     color: rgb(250, 250, 246);
     text-decoration: none;
+}
+
+/* Ícones SVG — preservam os tamanhos, cores e interações dos ícones originais. */
+.site-icon { display: inline-block; font-style: normal; line-height: 1; flex-shrink: 0; }
+.site-icon > svg { display: inline-block; height: 1em; width: auto; max-width: 1.35em; vertical-align: -.125em; overflow: visible; }
+
+/* Depoimentos: 4 por página no desktop, 1 no celular. */
+.avaliacoes-viewport:focus-visible { outline: 2px solid var(--cor-rosa); outline-offset: 2px; }
+.avaliacoes-ativo .avaliacoes-grupo { min-width: 0; }
+.avaliacoes-nota-estrelas svg { display: block; max-width: 100%; }
+@media (max-width: 768px) {
+    .avaliacoes-ativo .avaliacoes-grupo { grid-template-rows: 1fr; align-items: stretch; }
+    .avaliacoes-ativo .avaliacao-relato { justify-content: flex-start; min-width: 0; }
+    .avaliacoes-ativo .avaliacao-origem { margin-top: auto; }
+    .avaliacoes-ativo .avaliacoes-paginacao { flex-wrap: wrap; column-gap: 7px; row-gap: 2px; }
+    .avaliacoes-contador { margin-left: 5px; white-space: nowrap; }
+}
+/* Mantém a informação principal visível desde o primeiro quadro no celular. */
+@media (max-width: 768px) {
+    .hero-title { animation: none; }
 }

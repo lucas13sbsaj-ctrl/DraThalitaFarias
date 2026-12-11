@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // Diferenciais: clones nas extremidades e rotação automática de 5 segundos.
+    // Diferenciais: clones nas extremidades e rotação automática (intervalo configurado abaixo).
     function iniciarDiferenciais() {
         const container = $("#heroFeatures");
         const track = $("#heroFeaturesTrack");
@@ -733,207 +733,101 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // Depoimentos: preserva o posicionamento, a seleção e os gestos originais.
+    // Depoimentos: reorganiza os mesmos oito cards conforme a largura da tela.
     function iniciarDepoimentos() {
-        const grid = $("#feedbacksGrid");
+        const section = $("#feedbacks");
+        if (!section) return;
+        const viewport = $(".avaliacoes-viewport", section);
+        const track = $(".avaliacoes-track", section);
+        const paginacao = $(".avaliacoes-paginacao", section);
+        const counter = $(".avaliacoes-contador", section);
+        if (!viewport || !track || !paginacao || !counter) return;
+        const cards = $$(".avaliacao-relato", track);
+        if (!cards.length) return;
+        let grupos = [], pontos = [], atual = 0, porPagina = 4, inicio = null;
 
-        if (!grid) return;
+        function mostrar(indice) {
+            atual = Math.max(0, Math.min(grupos.length - 1, indice));
+            track.style.setProperty("--pagina", atual);
+            grupos.forEach((grupo, i) => {
+                const ativo = i === atual;
+                grupo.inert = !ativo;
+                grupo.setAttribute("aria-hidden", String(!ativo));
+                grupo.classList.toggle("grupo-atual", ativo);
+            });
+            pontos.forEach((ponto, i) => atualizarIndicador(ponto, i === atual));
+            counter.replaceChildren();
+            const numero = document.createElement("strong");
+            numero.textContent = formatar(atual + 1);
+            counter.append(numero, " / " + formatar(grupos.length));
+        }
 
-        const cards = $$(".feedback-card", grid);
-        const total = cards.length;
-
-        const anterior = $("#feedbackAnterior");
-        const proximo = $("#feedbackProximo");
-        const dots = $("#carouselDots");
-        const contador = $("#feedbackCounter");
-
-        if (!total) return;
-
-        let indice = 0;
-        let inicio = null;
-        let bloquearClique = 0;
-
-        const indicadores = [];
-
-        if (dots) {
-            dots.replaceChildren();
-
-            cards.forEach((_, i) => {
-                const botao = document.createElement("button");
-
-                botao.type = "button";
-                botao.className = "carousel-dot";
-
-                botao.setAttribute(
-                    "aria-label",
-                    `Ver depoimento ${i + 1}`
-                );
-
-                botao.addEventListener("click", () => {
-                    selecionar(i);
+        function configurar() {
+            const primeiro = atual * porPagina;
+            porPagina = mobile.matches ? 1 : 4;
+            const focoNoIndicador = pontos.includes(document.activeElement);
+            track.style.transition = "none";
+            grupos = [];
+            pontos = [];
+            const fragmento = document.createDocumentFragment();
+            const botoes = document.createDocumentFragment();
+            const total = Math.ceil(cards.length / porPagina);
+            for (let i = 0; i < total; i++) {
+                const grupo = document.createElement("div");
+                grupo.className = "avaliacoes-grupo";
+                grupo.setAttribute("role", "group");
+                grupo.setAttribute("aria-label", "Página " + (i + 1) + " de " + total);
+                cards.slice(i * porPagina, (i + 1) * porPagina).forEach((card, ordem) => {
+                    card.style.setProperty("--ordem", ordem);
+                    grupo.append(card);
                 });
-
-                indicadores.push(botao);
-                dots.append(botao);
-            });
-        }
-
-        function atualizar() {
-            const telaMobile = mobile.matches;
-
-            cards.forEach((card, i) => {
-                let offset = i - indice;
-
-                if (offset > total / 2) {
-                    offset -= total;
-                }
-
-                if (offset < -total / 2) {
-                    offset += total;
-                }
-
-                const distancia = Math.abs(offset);
-
-                const profundidade = telaMobile ? 90 : 115;
-                const rotacao = telaMobile ? 23 : 27;
-
-                const escala = distancia === 0
-                    ? 1
-                    : distancia === 1
-                        ? .93
-                        : .84;
-
-                const opacidade = distancia === 0
-                    ? 1
-                    : distancia === 1
-                        ? .78
-                        : .20;
-
-                card.style.setProperty("--offset", offset);
-
-                card.style.setProperty(
-                    "--depth",
-                    `${-distancia * profundidade}px`
-                );
-
-                card.style.setProperty(
-                    "--rotation",
-                    `${-offset * rotacao}deg`
-                );
-
-                card.style.setProperty("--scale", escala);
-                card.style.setProperty("--opacity", opacidade);
-                card.style.setProperty("--layer", total - distancia);
-
-                card.classList.toggle("is-active", distancia === 0);
-                card.classList.toggle("is-distant", distancia > 1);
-
-                card.setAttribute(
-                    "aria-hidden",
-                    distancia === 0 ? "false" : "true"
-                );
-            });
-
-            indicadores.forEach((el, i) => {
-                atualizarIndicador(
-                    el,
-                    i === indice,
-                    "active"
-                );
-            });
-
-            if (contador) {
-                contador.textContent =
-                    `${formatar(indice + 1)} / ${formatar(total)}`;
+                fragmento.append(grupo);
+                grupos.push(grupo);
+                const ponto = document.createElement("button");
+                ponto.type = "button";
+                ponto.className = "avaliacoes-ponto";
+                ponto.setAttribute("aria-controls", track.id);
+                ponto.setAttribute("aria-label", porPagina === 1 ? "Mostrar depoimento " + (i + 1) : "Mostrar depoimentos " + (i * porPagina + 1) + " a " + Math.min(cards.length, (i + 1) * porPagina));
+                ponto.addEventListener("click", () => mostrar(i));
+                botoes.append(ponto);
+                pontos.push(ponto);
             }
+            track.replaceChildren(fragmento);
+            paginacao.replaceChildren(botoes, counter);
+            section.classList.add("avaliacoes-ativo");
+            mostrar(Math.floor(primeiro / porPagina));
+            // Consolida a posição sem deslizar ao mudar a orientação da tela.
+            void track.offsetWidth;
+            track.style.removeProperty("transition");
+            if (focoNoIndicador) pontos[atual]?.focus({ preventScroll: true });
         }
 
-        function selecionar(novoIndice) {
-            indice = normalizar(novoIndice, total);
-            atualizar();
-        }
-
-        anterior?.addEventListener("click", () => {
-            selecionar(indice - 1);
-        });
-
-        proximo?.addEventListener("click", () => {
-            selecionar(indice + 1);
-        });
-
-        cards.forEach((card, i) => {
-            card.addEventListener("click", () => {
-                if (
-                    performance.now() >= bloquearClique &&
-                    i !== indice
-                ) {
-                    selecionar(i);
-                }
-            });
-        });
-
-        grid.addEventListener("pointerdown", e => {
-            if (
-                !e.isPrimary ||
-                (e.pointerType === "mouse" && e.button !== 0)
-            ) return;
-
-            inicio = {
-                x: e.clientX,
-                y: e.clientY,
-                id: e.pointerId
-            };
-        });
-
-        grid.addEventListener("pointermove", e => {
-            if (!inicio || e.pointerId !== inicio.id) return;
-
-            const x = e.clientX - inicio.x;
-            const y = e.clientY - inicio.y;
-
-            if (
-                Math.abs(x) < 55 ||
-                Math.abs(x) < Math.abs(y) * 1.3
-            ) return;
-
-            inicio = null;
-            bloquearClique = performance.now() + 450;
-
-            selecionar(indice + (x < 0 ? 1 : -1));
-        });
-
-        function finalizarGesto(e) {
-            if (inicio?.id === e.pointerId) {
-                inicio = null;
-            }
-        }
-
-        window.addEventListener("pointerup", finalizarGesto);
-        window.addEventListener("pointercancel", finalizarGesto);
-
-        grid.addEventListener("keydown", e => {
-            const destinos = {
-                ArrowRight: indice + 1,
-                ArrowLeft: indice - 1,
-                Home: 0,
-                End: total - 1
-            };
-
-            if (!Object.hasOwn(destinos, e.key)) return;
-
+        viewport.addEventListener("keydown", e => {
+            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
             e.preventDefault();
-
-            selecionar(destinos[e.key]);
+            mostrar(e.key === "Home" ? 0 : e.key === "End" ? grupos.length - 1 : atual + (e.key === "ArrowRight" ? 1 : -1));
         });
-
-        mobile.addEventListener("change", atualizar);
-
-        grid.setAttribute("role", "region");
-        grid.setAttribute("aria-roledescription", "carrossel");
-
-        atualizar();
-
-        grid.classList.add("coverflow-ready");
+        viewport.addEventListener("touchstart", e => {
+            if (e.touches.length !== 1) { inicio = null; return; }
+            inicio = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, passivo);
+        viewport.addEventListener("touchend", e => {
+            if (!inicio || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - inicio.x;
+            const dy = e.changedTouches[0].clientY - inicio.y;
+            inicio = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) mostrar(atual + (dx < 0 ? 1 : -1));
+        }, passivo);
+        viewport.addEventListener("touchcancel", () => { inicio = null; }, passivo);
+        configurar();
+        mobile.addEventListener("change", configurar);
+        const revelar = () => section.classList.add("avaliacoes-visivel");
+        if (!reduzirMovimento.matches && "IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entradas => {
+                if (entradas.some(e => e.isIntersecting)) { revelar(); observer.disconnect(); }
+            }, { threshold: .12 });
+            observer.observe($(".avaliacoes-destaque", section));
+        } else revelar();
     }
 
 
