@@ -943,22 +943,58 @@ header.scrolled {
     color: var(--cor-descricao);
 }
 
+/* Botão de contato das especialidades */
 .faixa-botao {
     display: inline-flex;
     align-items: center;
-    gap: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--cor-acento-claro);
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    max-width: 100%;
+    padding: 12px 22px;
+    background: var(--cor-rosa);
+    color: var(--cor-branco);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
     font-size: 14px;
     font-weight: 500;
+    line-height: 1.4;
+    transition: background var(--transicao), transform var(--transicao);
 }
 
-.faixa-botao span {
+.faixa-botao .site-icon {
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: transform var(--transicao);
 }
 
-.faixa-botao:hover span {
-    transform: translateX(5px);
+@media (hover: hover) and (pointer: fine) {
+    .faixa-botao:hover {
+        background: #805141;
+        transform: translateY(-2px);
+    }
+
+    .faixa-botao:hover .site-icon {
+        transform: scale(1.08);
+    }
+}
+
+.faixa-botao:active {
+    transform: scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faixa-botao,
+    .faixa-botao .site-icon {
+        transition: none;
+    }
+    .faixa-botao:hover,
+    .faixa-botao:active,
+    .faixa-botao:hover .site-icon {
+        transform: none;
+    }
 }
 
 .faixa-imagem {
@@ -1250,6 +1286,7 @@ header.scrolled {
     font-size: 12px;
     color: var(--cor-descricao);
 }
+
 
 .localizacao-botao,
 .localizacao-btn-agendar {
