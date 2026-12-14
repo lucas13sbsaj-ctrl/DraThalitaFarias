@@ -957,7 +957,7 @@ header.scrolled {
     min-height: 46px;
     max-width: 100%;
     padding: 12px 22px;
-    background: var(--cor-rosa);
+    background: var(--cor-primaria);
     color: var(--cor-branco);
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
@@ -1790,6 +1790,7 @@ body.menu-aberto .whatsapp-float {
     width: 100%;
     min-width: 0;
     overflow: hidden;
+    overflow-anchor: none;
 }
 
 .unidade-painel {
@@ -3535,6 +3536,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--cor-rosa); }
     background: rgba(152, 100, 82, .10);
     color: var(--cor-rosa);
     font-size: 17px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
 }
 
 .usg-feature-assinatura span:last-child {

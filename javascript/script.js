@@ -1172,6 +1172,11 @@ document.addEventListener("DOMContentLoaded", () => {
         controles.forEach(el => {
             el.addEventListener("click", () => {
                 selecionar(Number(el.dataset.unidade));
+
+                secao.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
             });
         });
 
