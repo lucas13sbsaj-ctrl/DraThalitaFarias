@@ -742,6 +742,11 @@ header.scrolled {
    SOBRE A MÉDICA
 ======================================== */
 
+ .botton-tireoide{
+        margin-top: 28px;
+    }
+
+
 .about-section {
     padding-block: 110px;
 }
@@ -2371,6 +2376,8 @@ body.menu-aberto .whatsapp-float {
 
     /* Depoimentos */
 
+   
+
     /* Especialidades */
 
     .secao-faixas {
@@ -3372,3 +3379,288 @@ html::-webkit-scrollbar-thumb:hover { background: var(--cor-rosa); }
 @media (max-width: 768px) {
     .hero-title { animation: none; }
 }
+
+
+/* ========================================
+   ESPECIALIDADES — DESTAQUE DE FORMAÇÃO
+======================================== */
+
+.usg-feature {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+
+    width: calc(100% - 70px);
+    max-width: 1400px;
+    min-height: 340px;
+
+    margin: 0 auto 42px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    overflow: hidden;
+}
+
+/* Fotografia */
+
+.usg-feature-foto {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+    background: var(--cor-linho);
+    border-radius: 12px;
+}
+
+.usg-feature-foto img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+    object-position: center 30%;
+
+    transition: transform .8s var(--motion-suave);
+}
+
+.usg-feature-foto::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(35, 27, 22, .58)
+    );
+
+    pointer-events: none;
+}
+
+.usg-feature-foto-legenda {
+    position: absolute;
+    z-index: 1;
+    left: 25px;
+    bottom: 22px;
+
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .3px;
+}
+
+/* Conteúdo */
+
+.usg-feature-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: clamp(30px, 4.5vw, 60px);
+}
+
+.usg-feature-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 22px;
+
+    color: var(--cor-rosa);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.usg-feature-label-line {
+    display: block;
+    width: 25px;
+    height: 1px;
+    background: var(--cor-rosa);
+}
+
+.usg-feature-info h3 {
+    max-width: 510px;
+    margin: 0 0 19px;
+
+    color: var(--cor-primaria);
+    font-size: clamp(25px, 2.7vw, 36px);
+    font-weight: 550;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+.usg-feature-info p {
+    max-width: 570px;
+    margin: 0 0 13px;
+
+    color: var(--cor-descricao);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.usg-feature-info p strong {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* Identificação da formação */
+
+.usg-feature-assinatura {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 15px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--cor-borda);
+    width: 100%;
+}
+
+.usg-feature-assinatura-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: rgba(152, 100, 82, .10);
+    color: var(--cor-rosa);
+    font-size: 17px;
+}
+
+.usg-feature-assinatura span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.usg-feature-assinatura strong {
+    color: var(--cor-primaria);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.usg-feature-assinatura small {
+    color: var(--cor-descricao);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Movimento discreto */
+
+@media (hover: hover) and (pointer: fine) {
+    .usg-feature:hover .usg-feature-foto img {
+        transform: scale(1.035);
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .usg-feature {
+        grid-template-columns: .9fr 1.1fr;
+    }
+
+    .usg-feature-info {
+        padding: 30px;
+    }
+
+    .usg-feature-info h3 {
+        font-size: 27px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+    .usg-feature {
+        width: calc(100% - 40px);
+        grid-template-columns: 1fr;
+        margin-bottom: 28px;
+    }
+
+    .usg-feature-foto {
+        min-height: 0;
+        height: 310px;
+    }
+
+    .usg-feature-foto img {
+        object-position: center 28%;
+    }
+
+    .usg-feature-foto-legenda {
+        left: 20px;
+        bottom: 18px;
+    }
+
+    .usg-feature-info {
+        padding: 27px 24px 30px;
+    }
+
+    .usg-feature-label {
+        margin-bottom: 17px;
+    }
+
+    .usg-feature-info h3 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .usg-feature-info p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 375px) {
+    .usg-feature {
+        width: calc(100% - 32px);
+    }
+
+    .usg-feature-foto {
+        height: 270px;
+    }
+
+    .usg-feature-info {
+        padding: 23px 19px 25px;
+    }
+
+    .usg-feature-info h3 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .usg-feature-foto img {
+        transition: none;
+    }
+}
+
+.usg-feature-assinatura-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.usg-feature-assinatura-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+    display: block;
+}
+
